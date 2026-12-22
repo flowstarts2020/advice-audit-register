@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Advice Audit Register · Build #7</title>
+<meta name="description" content="A private log for auditing advice. Score advice from any source on seven checks, get a verdict, and review it seven days later.">
+<style id="css">
+:root{
+  color-scheme:light;
+  --ink:#0F172A; --muted:#475569; --soft:#5B6B80; --paper:#F6F7F9; --card:#FFFFFF; --line:#E2E8F0;
+  --teal:#0F766E; --teal-dark:#115E59; --mint:#5EEAD4; --navy:#0F172A;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5}
+a{color:var(--teal)} a:hover{color:var(--teal-dark)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #CBD5E1;background:var(--card);font-weight:600;font-size:14px}
+.btn:hover{background:#F1F5F9}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-dark)}
+.btn.danger{color:#9F1239;border-color:#FECDD3}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header.top{background:var(--navy);color:#F8FAFC}
+.top .in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{display:block;font-size:18px}
+.brand span{font-size:13px;color:#CBD5E1}
+.top nav{display:flex;flex-wrap:wrap}
+.top nav a{color:#E2E8F0;text-decoration:none;padding:12px 10px;font-size:14px}
+.top nav a:hover{color:#fff;text-decoration:underline}
+
+main{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-direction:column;gap:24px}
+.hero{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between}
+.hero .txt{flex:1 1 420px;max-width:680px}
+h1{margin:0 0 10px;font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0;font-size:17px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.seven{flex:0 1 340px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.seven b{display:block;font-size:15px}
+.seven p{font-size:14px}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.dots i{height:10px;border-radius:5px;background:#E2E8F0}
+.dots i.on{background:var(--teal)}
+.banner{background:#FEF9C3;border:1px solid #FDE68A;color:#713F12;border-radius:10px;padding:12px 16px;font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.banner.bad{background:#FFE4E6;border-color:#FECDD3;color:#881337}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.tile span{font-size:14px;color:var(--muted)}
+.tile b{display:block;font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ph{padding:18px 20px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+h2{margin:0;font-size:21px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools select,.tools input{min-height:40px;border:1px solid #CBD5E1;border-radius:8px;padding:0 10px;background:#fff;font-size:14px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{border-top:1px solid var(--line);padding:14px 12px;text-align:left;vertical-align:top}
+th:first-child,td:first-child{padding-left:20px} td:last-child{padding-right:20px}
+thead th{background:#F8FAFC;font-size:13px;font-weight:600;color:var(--muted)}
+tbody th{font-weight:600;color:var(--muted);white-space:nowrap}
+td,.wrap{overflow-wrap:anywhere}
+.w{font-weight:600;font-size:15px}
+.sub{font-size:13px;color:var(--soft)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.v-use{background:#CCFBF1;color:#115E59}.v-test{background:#FEF3C7;color:#92400E}.v-discard{background:#FFE4E6;color:#9F1239}.v-none{background:#F1F5F9;color:#334155}
+.o-held{background:#CCFBF1;color:#115E59}.o-partly{background:#FEF3C7;color:#92400E}.o-failed{background:#FFE4E6;color:#9F1239}.o-untested{background:#F1F5F9;color:#334155}
+.smp{background:#E0F2FE;color:#075985;font-size:12px;padding:1px 8px;margin-left:6px}
+.marks{display:grid;grid-template-columns:repeat(7,24px);gap:3px}
+.marks span{height:28px;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:700}
+.m0{background:#FDA4AF;color:#4C0519}.m1{background:#FDE68A;color:#713F12}.m2{background:#5EEAD4;color:#134E4A}.mx{background:#F1F5F9;color:#64748B}
+.tot{margin-top:5px;font-size:13px;color:var(--muted)}
+.rowact{display:flex;gap:6px;flex-wrap:wrap}
+.rowact .btn{white-space:nowrap}
+.empty{padding:32px 20px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.due{color:#9A3412;font-weight:600}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+.body{padding:4px 20px 20px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar.long{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 28px}
+.track{height:12px;border-radius:6px;background:#EEF2F6;overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bar.weak{font-weight:700}.bar.weak .track i{background:#E11D48}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.finding{background:var(--navy);color:#F8FAFC;border-radius:12px;padding:20px}
+.finding .big{color:#fff;margin:12px 0;font-size:24px;line-height:1.3;font-weight:600;text-wrap:balance}
+.finding p{margin:0 0 10px;font-size:14px;color:#CBD5E1}
+.src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.src:first-child{border-top:0}
+
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.how p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.data{padding:4px 20px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:14px;color:var(--muted);max-width:860px;margin:0}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:0 24px 32px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;font-size:14px;max-width:calc(100vw - 32px);z-index:5}
+#toast:empty{display:none}
+
+dialog{border:0;border-radius:14px;padding:0;width:min(720px,94vw);max-height:92vh;box-shadow:0 20px 60px rgba(15,23,42,.3);color:var(--ink)}
+dialog.sm{width:min(440px,94vw)}
+dialog::backdrop{background:rgba(15,23,42,.55)}
+dialog form{padding:22px 22px 0;display:flex;flex-direction:column;gap:16px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,legend{font-size:14px;font-weight:600}
+.hint{font-size:13px;color:var(--soft)}
+.tip{margin:0;background:#FEF9C3;color:#713F12;border-radius:8px;padding:9px 12px;font-size:14px}
+.f input,.f select,.f textarea{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:9px 10px;min-height:44px;background:#fff;font-size:16px}
+.f textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.pick{display:grid;gap:10px}
+.pick label{display:flex;gap:12px;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;cursor:pointer;font-size:14px}
+.pick label:has(:checked){border-color:var(--teal);background:#F0FDFA}
+.pick label:has(:disabled){opacity:.6;cursor:default}
+.pick input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+.pick b,.pick span span{display:block}
+h3{margin:6px 0 0;font-size:17px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:12px 14px 14px;min-width:0}
+fieldset legend{float:left;width:100%;padding:0;font-size:15px}
+fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.opts{clear:both;padding-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts label{position:relative;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;cursor:pointer}
+.opts label b{display:block;font-size:16px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:focus-visible){outline:3px solid #2563EB;outline-offset:2px}
+.opts .l0:has(:checked){background:#FFE4E6;border-color:#BE123C}
+.opts .l1:has(:checked){background:#FEF3C7;border-color:#B45309}
+.opts .l2:has(:checked){background:#CCFBF1;border-color:#0F766E}
+.foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);margin:0 -22px;padding:14px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.foot .live{font-size:14px;flex:1 1 200px}
+.foot .acts{display:flex;gap:10px;margin-left:auto}
+.recap{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.recap p{margin:4px 0 0}
+
+@media(max-width:860px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  thead{display:none}
+  table,tbody,tr,td,tbody th{display:block}
+  tbody tr{border-top:1px solid var(--line);padding:14px 20px}
+  tbody th,td,th:first-child,td:first-child,td:last-child{border:0;padding:4px 0}
+}
+@media(max-width:560px){
+  main{padding:24px 16px 40px}.top .in{padding:12px 16px}
+  .tile{padding:12px 14px}.tile b{font-size:28px}
+  .tools,.tools>*{width:100%}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .opts label{display:flex;gap:10px;align-items:baseline;min-height:44px}
+  .marks{grid-template-columns:repeat(7,28px)}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  .noprint,header nav,.actions,.banner,.tools,.seven,#toast{display:none!important}
+  body{background:#fff}main{padding:0;gap:14px}
+  tr,.tile,.panel.body,.finding{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5l2.2 2.2 4-4.4"/></svg>
+      <div><b id="brand">Advice Audit Register</b><span>Build #7 · Reflection builds series</span></div>
+    </div>
+    <nav aria-label="Sections"><a href="#register">Register</a><a href="#patterns">Patterns</a><a href="#how">How it works</a><a href="#data">Your data</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="txt">
+      <h1>Audit the advice before you follow it.</h1>
+      <p>Log advice from anywhere, such as a post, a video, a phone call or a chat. Score it on seven checks and get a verdict. Seven days later, record what really happened.</p>
+      <div class="actions">
+        <button class="btn primary" id="addBtn" type="button">+ Add advice</button>
+        <button class="btn" type="button" data-copy>Save my own page</button>
+        <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+      </div>
+    </div>
+    <div class="seven" id="seven"><b id="sevenH"></b><div class="dots" id="dots" aria-hidden="true"></div><p id="sevenP"></p></div>
+  </section>
+
+  <p class="recap" id="copyNote" hidden></p>
+
+  <div class="banner bad" id="saveWarn" role="alert" hidden><span>This browser is not saving your entries. Download a backup before you close this page, or open the register in another browser.</span></div>
+  <div class="banner" id="sampleBanner" hidden>
+    <span>These are invented sample entries, not real advice or people. They are removed when you save your first entry.</span>
+    <button class="btn small" id="startOwn" type="button">Remove samples now</button>
+  </div>
+
+  <section class="tiles" aria-label="Summary">
+    <div class="tile"><span>Advice logged</span><b id="tTotal">0</b></div>
+    <div class="tile"><span>Worth using</span><b id="tUse" style="color:#0F766E">0</b></div>
+    <div class="tile"><span>Discarded</span><b id="tDisc" style="color:#BE123C">0</b></div>
+    <div class="tile"><span>Reviews due</span><b id="tDue" style="color:#B45309">0</b></div>
+  </section>
+
+  <section class="panel" id="register" aria-labelledby="regH">
+    <div class="ph">
+      <h2 id="regH">Register</h2>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search entries" aria-label="Search entries">
+        <select id="filter" aria-label="Show entries">
+          <option value="all">All entries</option><option value="due">Review due</option><option value="use">Use</option><option value="test">Test first</option><option value="discard">Discard</option><option value="none">Not fully scored</option><option value="reviewed">Reviewed</option>
+        </select>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">ID</th><th scope="col" style="width:38%">Advice</th><th scope="col">Seven checks</th><th scope="col">Verdict</th><th scope="col" style="width:19%">7-day review</th><th scope="col" class="noprint" style="width:172px"><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section class="cols" id="patterns" aria-label="Patterns">
+    <div class="finding"><h2>Your evidence so far</h2><div id="finding"></div></div>
+    <div class="panel"><div class="ph"><h2>Where advice falls short</h2></div><div class="body" id="checkBars"></div></div>
+    <div class="panel"><div class="ph"><h2>What you hear, and where</h2></div><div class="body" id="typeBars"></div></div>
+    <div class="panel"><div class="ph"><h2>Who gives the best advice</h2></div><div class="body" id="sources"></div></div>
+  </section>
+
+  <section id="how" aria-labelledby="howH">
+    <h2 id="howH">How it works</h2>
+    <div class="how">
+      <div><b>Score</b><p>Each of the seven checks gets 0, 1 or 2, so the highest total is 14. You can save an entry now and score it later.</p></div>
+      <div><b>Verdict</b><p>11 to 14 is Use. 6 to 10 is Test first. 0 to 5 is Discard. Advice that scores 0 on Evidence can never be higher than Test first.</p></div>
+      <div><b>Rewrite</b><p>Write what a useful version would have said. This turns shallow advice into something you can act on.</p></div>
+      <div><b>Review</b><p>After seven days, record whether the advice held up and what you learned. This shows whether your verdicts were right.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="data" aria-labelledby="dataH">
+    <div class="ph"><h2 id="dataH">Your data</h2><span class="sub" id="lastBackup"></span></div>
+    <div class="data">
+      <button class="btn small" id="csvBtn" type="button">Download spreadsheet (CSV)</button>
+      <button class="btn small" id="jsonBtn" type="button">Download backup (JSON)</button>
+      <button class="btn small" id="importBtn" type="button">Restore a backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="btn small" id="sampleBtn" type="button">Load sample entries</button>
+      <button class="btn small" type="button" data-copy>Save my own page</button>
+      <button class="btn small danger" id="clearBtn" type="button">Clear all</button>
+    </div>
+    <div class="body"><p class="note">Your register is saved only in this browser on this device, and this page does not send it anywhere. Clearing your browser data deletes it, so download a backup regularly. The spreadsheet is for reading and analysis. Only the JSON backup can be restored here.</p></div>
+  </section>
+
+  <p class="note">The scores are your own judgement and cover only the advice you chose to log. They are a tool for reflection, not a rating of any person.</p>
+</main>
+<footer>Build #7 in the Reflection builds series · Earlier builds: <a href="https://github.com/flowstarts2020/personal-vulnerability-register">#6a Personal Vulnerability Register</a> · <a href="https://github.com/flowstarts2020/vendor-risk-register">#6b Vendor Risk Register</a> · <a href="https://github.com/flowstarts2020/advice-audit-register">Source on GitHub</a></footer>
+<div id="toast" role="status"></div>
+
+<dialog id="cdlg" aria-labelledby="cdlgH">
+  <form id="cform">
+    <h2 id="cdlgH">Save my own page</h2>
+    <p class="note">This saves the whole register as one file that opens in a browser, even offline. Choose what goes inside.</p>
+    <div class="pick">
+      <label><input type="radio" name="copy" value="mine" id="cMine"><span><b id="cMineT"></b><span id="cMineS"></span></span></label>
+      <label><input type="radio" name="copy" value="empty" id="cEmpty"><span><b>An empty copy</b><span>Contains none of your entries. Use this one to share the tool.</span></span></label>
+    </div>
+    <div class="f" id="cNameF"><label for="cName">Name to show on the page (optional)</label><input id="cName" maxlength="40" autocomplete="off"></div>
+    <p class="note">After you open the saved page, new entries are kept in that browser and not in the file. Save your page again whenever you want a file with the latest entries. It works best on a computer.</p>
+    <div class="foot"><div class="acts"><button class="btn" type="button" id="cCancel">Cancel</button><button class="btn primary" type="submit">Save page</button></div></div>
+  </form>
+</dialog>
+<script type="application/json" id="mine">null</script>
+
+<dialog id="dlg" aria-labelledby="dlgH">
+  <form id="form">
+    <h2 id="dlgH">Add advice</h2>
+    <div class="f"><label for="fClaim">Main claim, in your own words</label><textarea id="fClaim" required maxlength="300" placeholder="What does it say will happen if you follow it?"></textarea></div>
+    <div class="two">
+      <div class="f"><label for="fDate">Date seen or heard</label><input type="date" id="fDate" required></div>
+      <div class="f"><label for="fWhere">Where it came from</label><select id="fWhere"></select></div>
+    </div>
+    <div class="f" id="placeF"><label for="fPlace">Where was it?</label><input id="fPlace" maxlength="60" placeholder="e.g. Poster, TV programme, noticeboard"></div>
+    <p class="hint tip" id="tip" hidden>Private advice: leave out names and personal details, and write it in your own words.</p>
+    <div class="two">
+      <div class="f"><label for="fType">Type</label><select id="fType"></select></div>
+      <div class="f"><label for="fSource">Who said it (optional)</label><input id="fSource" maxlength="80" list="srcList" placeholder="A role, e.g. Career coach A"><datalist id="srcList"></datalist></div>
+    </div>
+    <div class="f" id="linkF"><label for="fLink">Link (optional)</label><input id="fLink" inputmode="url" maxlength="1000" placeholder="https://"></div>
+    <div class="f"><label for="fText">Original wording or notes (optional)</label><textarea id="fText" maxlength="5000" placeholder="Paste the post, or note what was said"></textarea></div>
+    <h3>The seven checks</h3>
+    <div id="checks" style="display:flex;flex-direction:column;gap:12px"></div>
+    <h3>Get to something useful</h3>
+    <div class="f"><label for="fFacts">What I found when I checked</label><textarea id="fFacts" maxlength="1500" placeholder="Facts, figures and where you found them"></textarea></div>
+    <div class="f"><label for="fBetter">What a useful version would have said</label><textarea id="fBetter" maxlength="1000"></textarea></div>
+    <div class="f"><label for="fTest">One small test this week</label><input id="fTest" maxlength="200" placeholder="A cheap step you can finish in seven days"></div>
+    <div class="foot"><div class="live" id="live" aria-live="polite"></div><div class="acts"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary" type="submit">Save</button></div></div>
+  </form>
+</dialog>
+
+<dialog id="rdlg" aria-labelledby="rdlgH">
+  <form id="rform">
+    <h2 id="rdlgH">Seven-day review</h2>
+    <div class="recap" id="recap"></div>
+    <div class="f"><label for="rOut">Did the advice hold up?</label><select id="rOut" required><option value="">Choose one</option><option value="held">Held up</option><option value="partly">Partly held up</option><option value="failed">Did not hold up</option><option value="untested">I did not test it</option></select></div>
+    <div class="f"><label for="rWhat">What happened</label><textarea id="rWhat" maxlength="1500"></textarea></div>
+    <div class="f"><label for="rLesson">What I learned</label><textarea id="rLesson" maxlength="1000" placeholder="Was your verdict right? What would you check sooner next time?"></textarea></div>
+    <div class="foot"><div class="acts"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary" type="submit">Save review</button></div></div>
+  </form>
+</dialog>
+
+<dialog id="ask" class="sm" aria-labelledby="askT">
+  <form id="askForm" method="dialog"><p id="askT" style="margin:0"></p><div class="foot"><div class="acts"><button class="btn" value="no" autofocus>Go back</button><button class="btn danger" value="yes" id="askYes"></button></div></div></form>
+</dialog>
+
+<script id="app">
+(function(){
+'use strict';
+/* A saved page carries its entries in #mine, plus its own id, so copies on one computer never mix. */
+var PAGE=document.documentElement.cloneNode(true),MINE=null;
+try{MINE=JSON.parse($('mine').textContent)}catch(e){}
+var COPY=MINE&&/^[a-z0-9]{6,20}$/.test(MINE.copy)?'.'+MINE.copy:'';
+var KEY='aar.v1'+COPY, DRAFT='aar.draft.v1'+COPY;
+var CHECKS=[
+  {k:'claim',n:'Claim',q:'What exactly does it say will happen?',o:['Vague, nothing to check','Partly clear','Specific enough to check']},
+  {k:'source',n:'Source',q:'Has this person done it?',o:['No sign of it','They say so, without proof','Yes, and it can be seen']},
+  {k:'motive',n:'Motive',q:'What do they gain if I follow it?',o:['A hidden gain, such as a sale or likes','Some gain, stated openly','Little or nothing to gain']},
+  {k:'evidence',n:'Evidence',q:'Can I verify it somewhere independent?',o:['No evidence found','Some, but not confirmed','Yes, I confirmed it']},
+  {k:'limits',n:'Limits',q:'Do they say when it fails?',o:['Never mentioned','Hinted at','Clearly stated']},
+  {k:'fit',n:'Fit',q:'Does it match my situation?',o:['No','Partly','Yes']},
+  {k:'action',n:'Action',q:'Can I test one step this week at low cost?',o:['Nothing to test','Yes, but slow or costly','Yes, one cheap step']}
+];
+var TYPES={bait:'"Comment YES to get it"',recycled:'Recycled list',noevidence:'No evidence',fomo:'Fear of missing out',sales:'Hidden sales pitch',hearsay:'Second-hand story',useful:'Looks useful',other:'Other'};
+var WHERE={linkedin:'LinkedIn',social:'Other social media',video:'Video',podcast:'Podcast or radio',web:'Article, blog or newsletter',book:'Book or course',ai:'AI chatbot',face:'Face-to-face conversation',call:'Phone or video call',chat:'Chat message or email',event:'Event or webinar',other:'Other'};
+var PRIVATE=['face','call','chat'];
+var VERDICT={use:'Use',test:'Test first',discard:'Discard',none:'Not fully scored'};
+var OUT={held:'Held up',partly:'Partly held up',failed:'Did not hold up',untested:'Not tested'};
+var FIELDS=['claim','date','where','place','type','link','source','text','facts','better','test'];
+var hosted=!!(window.claude&&window.claude.use), saver=null;
+if(hosted){window.claude.use('downloads').then(function(d){saver=d},function(){});}
+
+function $(id){return document.getElementById(id)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pad(n){return(n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return iso(new Date())}
+function addDays(s,n){var p=s.split('-');return iso(new Date(+p[0],p[1]-1,+p[2]+n))}
+function nice(s){var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function str(v,max){return String(v==null?'':v).slice(0,max)}
+function isDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')&&!isNaN(new Date(v))}
+function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+function goodLink(v){try{var u=new URL(v);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}}
+
+function clean(x){
+  x=x||{};
+  var s={};CHECKS.forEach(function(c){var v=x.scores&&x.scores[c.k];s[c.k]=v===0||v===1||v===2?v:null});
+  var r=x.review;
+  return {id:parseInt(x.id,10)||0,sample:x.sample===true,claim:str(x.claim,300)||'Untitled',date:isDate(x.date)?x.date:today(),
+    type:has(TYPES,x.type)?x.type:'other',where:has(WHERE,x.where)?x.where:'linkedin',place:x.where==='other'?str(x.place,60):'',link:goodLink(x.link)?str(x.link,1000):'',source:str(x.source,80),text:str(x.text,5000),
+    facts:str(x.facts,1500),better:str(x.better,1000),test:str(x.test,200),scores:s,
+    review:r&&has(OUT,r.outcome)?{outcome:r.outcome,what:str(r.what,1500),lesson:str(r.lesson,1000),date:isDate(r.date)?r.date:today()}:null};
+}
+function vals(x){return CHECKS.map(function(c){return x.scores[c.k]})}
+function done(x){return vals(x).every(function(v){return v!==null})}
+function total(x){return vals(x).reduce(function(a,v){return a+(v||0)},0)}
+function verdict(x){if(!done(x))return 'none';var t=total(x);if(t<=5)return 'discard';return t>=11&&x.scores.evidence>0?'use':'test'}
+function dueDate(x){return addDays(x.date,7)}
+function isDue(x){return done(x)&&!x.review&&dueDate(x)<=today()}
+function whereOf(x){return x.place||WHERE[x.where]}
+function aid(x){return 'A-'+pad(x.id)}
+
+function blank(){return {items:[],next:1,backup:'',owner:''}}
+function samples(){
+  var t=today();
+  function s(a){var o={};CHECKS.forEach(function(c,i){o[c.k]=a[i]});return o}
+  return [
+   {claim:'Comment YES and get the template that lands interviews in a week',date:addDays(t,-9),type:'bait',source:'Sample: Growth page',scores:s([1,0,0,0,0,1,1]),facts:'No template details, no numbers and no named users.',better:'Show the template first, and say how many people used it and for which roles.'},
+   {claim:'Prepare five work stories in situation, action and result form before an interview',date:addDays(t,-12),type:'useful',where:'face',source:'Sample: Hiring manager',scores:s([2,2,2,1,1,2,2]),facts:'Structured answers are widely recommended in interview guides.',better:'Add an example story and say which roles it suits least.',test:'Write two stories and practise them aloud',review:{outcome:'held',what:'Two written stories made a practice interview easier.',lesson:'Advice with a clear first step is easy to judge.',date:addDays(t,-5)}},
+   {claim:'Ten AI tools that will replace your whole team this year',date:addDays(t,-6),type:'fomo',where:'video',source:'Sample: Growth page',scores:s([1,0,0,0,0,0,1]),better:'Pick one tool, one task, and show the time saved and the errors it made.'},
+   {claim:'Block the first hour of the day for your hardest task',date:addDays(t,-8),type:'recycled',where:'web',source:'Sample: Productivity writer',scores:s([2,1,1,1,0,2,2]),better:'Say who it does not suit, such as people with early meetings or shift work.',test:'Try it on three mornings and count finished tasks'},
+   {claim:'A friend of a friend doubled their salary with one certificate, so you should take it too',date:addDays(t,-2),type:'hearsay',where:'call',source:'Sample: Former classmate',scores:{claim:1,source:0}}
+  ].map(function(x,i){x.id=i+1;x.sample=true;return clean(x)});
+}
+function parse(raw){
+  var d=JSON.parse(raw);if(!d||!Array.isArray(d.items))throw new Error('shape');
+  var max=0,seen={},items=d.items.map(clean);
+  items.forEach(function(x){max=Math.max(max,x.id)});
+  items.forEach(function(x){if(x.id<1||seen[x.id])x.id=++max;seen[x.id]=1});
+  return {items:items,next:Math.max(max+1,parseInt(d.next,10)||1),backup:isDate(d.backup)?d.backup:'',owner:str(d.owner,40)};
+}
+function seeded(){if(MINE){try{return parse(JSON.stringify(MINE))}catch(e){return blank()}}var s=blank();s.items=samples();s.next=s.items.length+1;return s}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);if(!raw)return seeded();
+    try{return parse(raw)}catch(e){localStorage.setItem(KEY+'.damaged',raw);return blank()}
+  }catch(e){return seeded()}
+}
+function save(){
+  var ok=true;
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){ok=false}
+  $('saveWarn').hidden=ok;return ok;
+}
+var state=load();
+function dropSamples(){
+  if(!state.items.some(function(x){return x.sample}))return;
+  state.items=state.items.filter(function(x){return !x.sample});
+  if(!state.items.length)state.next=1;
+}
+
+/* ---------- drawing ---------- */
+function bar(label,pct,n,cls){
+  var b=el('div','bar '+(cls||''));b.appendChild(el('span',null,label));
+  var t=el('span','track'),i=el('i');i.style.width=pct+'%';t.appendChild(i);b.appendChild(t);b.appendChild(el('span','n',n));return b;
+}
+function btn(text,label,fn,cls){var b=el('button','btn small '+(cls||''),text);b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b}
+function row(x){
+  var tr=el('tr'),v=verdict(x),th=el('th',null,aid(x)),td,d;th.scope='row';th.appendChild(el('div','sub',nice(x.date)));tr.appendChild(th);
+  td=el('td');d=el('div','w',x.claim);if(x.sample)d.appendChild(el('span','chip smp','Sample'));td.appendChild(d);
+  d=el('div','sub',whereOf(x)+' · '+TYPES[x.type]+(x.source?' · '+x.source:''));
+  if(x.link){d.appendChild(document.createTextNode(' · '));var a=el('a',null,'Open link');a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';d.appendChild(a)}
+  td.appendChild(d);
+  if(x.better){d=el('div','sub');d.style.marginTop='6px';d.appendChild(el('b',null,'Useful version: '));d.appendChild(document.createTextNode(x.better));td.appendChild(d)}
+  tr.appendChild(td);
+  td=el('td');d=el('div','marks');d.setAttribute('role','img');
+  d.setAttribute('aria-label',CHECKS.map(function(c){var s=x.scores[c.k];return c.n+' '+(s===null?'not scored':s)}).join(', '));
+  CHECKS.forEach(function(c){var s=x.scores[c.k],m=el('span',s===null?'mx':'m'+s,s===null?'-':s);m.title=c.n+': '+(s===null?'not scored':c.o[s]);d.appendChild(m)});
+  td.appendChild(d);td.appendChild(el('div','tot',done(x)?total(x)+' of 14':vals(x).filter(function(s){return s!==null}).length+' of 7 scored'));tr.appendChild(td);
+  td=el('td');td.appendChild(el('span','chip v-'+v,VERDICT[v]));tr.appendChild(td);
+  td=el('td');
+  if(x.review){td.appendChild(el('span','chip o-'+x.review.outcome,OUT[x.review.outcome]));if(x.review.lesson)td.appendChild(el('div','sub',x.review.lesson))}
+  else if(!done(x))td.appendChild(el('span','sub','Finish scoring first'));
+  else{td.appendChild(el('div',isDue(x)?'due':'sub',isDue(x)?'Review due since '+nice(dueDate(x)):'Due '+nice(dueDate(x))));if(x.test)td.appendChild(el('div','sub','Test: '+x.test))}
+  tr.appendChild(td);
+  td=el('td','noprint');d=el('div','rowact');
+  if(done(x))d.appendChild(btn(x.review?'Edit review':'Review','Review '+aid(x),function(){openReview(x.id)},isDue(x)?'primary':''));
+  d.appendChild(btn(done(x)?'Edit':'Score',(done(x)?'Edit ':'Score ')+aid(x),function(){openEntry(x.id)}));
+  d.appendChild(btn('Delete','Delete '+aid(x),function(){ask('Delete '+aid(x)+'? This cannot be undone.','Delete',function(){state.items=state.items.filter(function(y){return y.id!==x.id});save();render()})},'danger'));
+  td.appendChild(d);tr.appendChild(td);return tr;
+}
+function render(){
+  var title=state.owner?state.owner+' · Advice Audit Register':'Advice Audit Register';
+  $('brand').textContent=title;document.title=title+' · Build #7';
+  var it=state.items,scored=it.filter(done),own=scored.filter(function(x){return !x.sample});
+  $('sampleBanner').hidden=!it.some(function(x){return x.sample});
+  $('sampleBtn').hidden=it.length>0;
+  $('tTotal').textContent=it.length;
+  $('tUse').textContent=it.filter(function(x){return verdict(x)==='use'}).length;
+  $('tDisc').textContent=it.filter(function(x){return verdict(x)==='discard'}).length;
+  $('tDue').textContent=it.filter(isDue).length;
+  $('lastBackup').textContent=state.backup?'Last backup: '+nice(state.backup):'No backup yet';
+
+  var n=Math.min(7,own.length);$('dots').textContent='';
+  for(var i=0;i<7;i++)$('dots').appendChild(el('i',i<n?'on':''));
+  $('sevenH').textContent=n<7?'First seven: '+n+' of 7 scored':'First seven scored';
+  if(n<7)$('sevenP').textContent='Score seven real pieces of advice, some good and some shallow, to see whether the checks tell them apart.';
+  else{
+    var ts=own.slice().sort(function(a,b){return a.id-b.id}).slice(0,7).map(total),lo=Math.min.apply(0,ts),hi=Math.max.apply(0,ts);
+    $('sevenP').textContent='Totals run from '+lo+' to '+hi+' of 14. '+(hi-lo>=5?'The checks are telling advice apart.':'That is a narrow range. If you logged both good and shallow advice, the checks need sharpening.');
+  }
+
+  var f=$('filter').value,q=$('q').value.trim().toLowerCase(),tb=$('rows');tb.textContent='';
+  var shown=it.filter(function(x){
+    var ok=f==='all'||(f==='due'?isDue(x):f==='reviewed'?!!x.review:verdict(x)===f);
+    return ok&&(!q||[aid(x),x.claim,x.source,x.text,x.facts,x.better,x.test,TYPES[x.type],whereOf(x),x.review?x.review.what+' '+x.review.lesson:''].join(' ').toLowerCase().indexOf(q)>=0);
+  }).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id});
+  shown.forEach(function(x){tb.appendChild(row(x))});
+  $('empty').hidden=shown.length>0;
+  $('empty').textContent=it.length?'No entries match. Change the search or the filter.':'Nothing logged yet. Add the last piece of advice that made you stop and doubt it.';
+
+  var b=$('finding');b.textContent='';
+  if(!scored.length)b.appendChild(el('p','big','Score your first entry to see a finding here.'));
+  else{
+    var no=scored.filter(function(x){return x.scores.evidence===0}).length;
+    b.appendChild(el('p','big',no+' of '+scored.length+' scored '+(scored.length===1?'entry':'entries')+' had no evidence you could find.'));
+    var rv=it.filter(function(x){return x.review&&x.review.outcome!=='untested'});
+    if(rv.length)b.appendChild(el('p',null,rv.filter(function(x){return x.review.outcome==='held'}).length+' of '+rv.length+' tested held up at review.'));
+    b.appendChild(el('p',null,own.length?'This covers only the advice you chose to log.':'This is based on the sample entries.'));
+  }
+  b=$('checkBars');b.textContent='';
+  if(!scored.length)b.appendChild(el('p','note','Average score for each check appears here.'));
+  else{
+    var av=CHECKS.map(function(c){return scored.reduce(function(a,x){return a+x.scores[c.k]},0)/scored.length}),mn=Math.min.apply(0,av);
+    CHECKS.forEach(function(c,i){b.appendChild(bar(c.n,av[i]*50,av[i].toFixed(1)+' of 2',av[i]===mn&&mn<2?'weak':''))});
+    b.appendChild(el('p','sub','Average score. The lowest is in red.'));
+  }
+  b=$('typeBars');b.textContent='';
+  if(!it.length)b.appendChild(el('p','note','Types and places appear here once you log entries.'));
+  else [['Type',function(x){return TYPES[x.type]}],['Where it came from',whereOf]].forEach(function(p){
+    var m=new Map();it.forEach(function(x){var k=p[1](x);m.set(k,(m.get(k)||0)+1)});
+    var c=Array.from(m).sort(function(a,d){return d[1]-a[1]}),more=c.slice(8).reduce(function(n,a){return n+a[1]},0);
+    b.appendChild(el('h3',null,p[0]));c.slice(0,8).forEach(function(a){b.appendChild(bar(a[0],a[1]/c[0][1]*100,a[1],'long'))});
+    if(more)b.appendChild(el('p','sub',more+' more in smaller groups.'));
+  });
+  b=$('sources');b.textContent='';
+  var g={};scored.forEach(function(x){var s=x.source.trim();if(!s)return;var k='s:'+s.toLowerCase();(g[k]=g[k]||{n:s,t:[]}).t.push(total(x))});
+  var gs=Object.keys(g).map(function(k){var o=g[k];o.a=o.t.reduce(function(a,c){return a+c},0)/o.t.length;return o}).sort(function(a,c){return c.a-a.a});
+  if(!gs.length)b.appendChild(el('p','note','Fill in who said it to see who earns your attention.'));
+  gs.slice(0,8).forEach(function(o){var r=el('div','src wrap');r.appendChild(el('span',null,o.n));r.appendChild(el('b',null,o.a.toFixed(1)+' of 14'));r.appendChild(el('span','sub',o.t.length+(o.t.length===1?' entry':' entries')));b.appendChild(r)});
+  if(gs.length>8)b.appendChild(el('p','sub','Showing the top 8 of '+gs.length+' people or sources.'));
+  var dl=$('srcList');dl.textContent='';gs.forEach(function(o){var p=el('option');p.value=o.n;dl.appendChild(p)});
+}
+
+/* ---------- dialogs ---------- */
+var toastT;
+function toast(t){$('toast').textContent=t;clearTimeout(toastT);toastT=setTimeout(function(){$('toast').textContent=''},5000)}
+function ask(text,yes,fn){
+  $('askT').textContent=text;$('askYes').textContent=yes;var d=$('ask');d.returnValue='no';
+  d.onclose=function(){if(d.returnValue==='yes')fn()};d.showModal();
+}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+var editing=null,dirty=false;
+Object.keys(TYPES).forEach(function(k){var o=el('option',null,TYPES[k]);o.value=k;$('fType').appendChild(o)});
+Object.keys(WHERE).forEach(function(k){var o=el('option',null,WHERE[k]);o.value=k;$('fWhere').appendChild(o)});
+CHECKS.forEach(function(c,n){
+  var fs=el('fieldset'),lg=el('legend',null,(n+1)+'. '+c.n),box=el('div','opts');lg.appendChild(el('span',null,c.q));fs.appendChild(lg);
+  c.o.forEach(function(t,i){var l=el('label','l'+i),r=el('input');r.type='radio';r.name='c_'+c.k;r.value=i;r.id='c_'+c.k+i;l.appendChild(r);l.appendChild(el('b',null,i));l.appendChild(el('span',null,t));box.appendChild(l)});
+  fs.appendChild(box);$('checks').appendChild(fs);
+});
+function readForm(){
+  var x={scores:{}};FIELDS.forEach(function(k){x[k]=$('f'+cap(k)).value.trim()});
+  CHECKS.forEach(function(c){var r=document.querySelector('input[name=c_'+c.k+']:checked');x.scores[c.k]=r?+r.value:null});return x;
+}
+function live(){
+  var x=readForm(),n=vals(x).filter(function(v){return v!==null}).length,p=$('live');p.textContent='';$('tip').hidden=PRIVATE.indexOf(x.where)<0;$('placeF').hidden=x.where!=='other';
+  if(n<7){p.textContent=n+' of 7 checks scored. You can save now and finish later.';return}
+  var v=verdict(x);p.appendChild(el('span','chip v-'+v,VERDICT[v]));p.appendChild(document.createTextNode(' '+total(x)+' of 14'+(v==='test'&&total(x)>=11?'. No evidence yet, so test it first.':'')));
+}
+function openEntry(id,draft){
+  var x=id?state.items.find(function(y){return y.id===id}):null;if(id&&!x)return;
+  editing=id;dirty=!!draft;
+  var v=draft||x||{date:today(),type:'other',where:'linkedin',scores:{}};
+  $('dlgH').textContent=x?'Edit '+aid(x):'Add advice';
+  $('fDate').max=today();$('fLink').setCustomValidity('');
+  FIELDS.forEach(function(k){$('f'+cap(k)).value=v[k]||''});
+  CHECKS.forEach(function(c){[0,1,2].forEach(function(i){$('c_'+c.k+i).checked=!!v.scores&&v.scores[c.k]===i})});
+  live();$('dlg').showModal();$('dlg').scrollTop=0;$('fClaim').focus();
+}
+function openReview(id,draft){
+  var x=state.items.find(function(y){return y.id===id});if(!x)return;
+  editing=id;dirty=!!draft;var r=draft||x.review||{outcome:'',what:'',lesson:''},b=$('recap');b.textContent='';
+  b.appendChild(el('b','wrap',x.claim));b.appendChild(el('p',null,'Your verdict: '+VERDICT[verdict(x)]+', '+total(x)+' of 14'));
+  if(x.test)b.appendChild(el('p','wrap','Your small test: '+x.test));
+  $('rOut').value=r.outcome;$('rWhat').value=r.what;$('rLesson').value=r.lesson;
+  $('rdlg').showModal();$('rOut').focus();
+}
+function readReview(){return {outcome:$('rOut').value,what:$('rWhat').value.trim(),lesson:$('rLesson').value.trim()}}
+/* Unsaved typing is kept, so a reload or closed tab does not lose it. */
+function keepDraft(kind){dirty=true;try{localStorage.setItem(DRAFT,JSON.stringify({kind:kind,id:editing,v:kind==='entry'?readForm():readReview()}))}catch(e){}}
+function endDialog(d){dirty=false;try{localStorage.removeItem(DRAFT)}catch(e){}d.close()}
+$('form').addEventListener('input',function(e){if(e.target===$('fLink'))e.target.setCustomValidity('');live();keepDraft('entry')});
+$('rform').addEventListener('input',function(){keepDraft('review')});
+[$('dlg'),$('rdlg')].forEach(function(d){
+  function cancel(){if(!dirty)endDialog(d);else ask('Discard what you typed?','Discard',function(){endDialog(d)})}
+  d.addEventListener('cancel',function(e){if(e.target===d){e.preventDefault();cancel()}});
+  d.querySelector('[data-cancel]').onclick=cancel;
+});
+$('form').onsubmit=function(ev){
+  ev.preventDefault();var x=readForm();
+  if(!x.claim){$('fClaim').value='';$('fClaim').reportValidity();return}
+  if(x.link&&!/^[a-z][a-z0-9+.-]*:/i.test(x.link))x.link='https://'+x.link;
+  if(x.link&&!goodLink(x.link)){$('fLink').setCustomValidity('Use a web link that starts with https://');$('fLink').reportValidity();return}
+  var i=editing?state.items.findIndex(function(y){return y.id===editing}):-1;
+  if(i>=0){var old=state.items[i];x.id=old.id;x.sample=old.sample;x.review=old.review;state.items[i]=clean(x)}
+  else{dropSamples();x.id=state.next++;state.items.push(clean(x))}
+  var ok=save();endDialog($('dlg'));$('filter').value='all';$('q').value='';render();
+  if(ok)toast(done(x)?'Saved. Verdict: '+VERDICT[verdict(x)]+'.':'Saved. Finish scoring when you are ready.');
+};
+$('rform').onsubmit=function(ev){
+  ev.preventDefault();var x=state.items.find(function(y){return y.id===editing}),r=readReview();
+  if(!x){toast('That entry no longer exists.');endDialog($('rdlg'));return}
+  r.date=x.review?x.review.date:today();x.review=r;var ok=save();endDialog($('rdlg'));render();if(ok)toast('Review saved.');
+};
+
+/* ---------- own page ---------- */
+function ownItems(){return state.items.filter(function(x){return !x.sample})}
+function entries(n){return n+(n===1?' entry':' entries')}
+function openCopy(){
+  var n=ownItems().length;
+  $('cMine').disabled=!n;$('cMine').checked=n>0;$('cEmpty').checked=!n;
+  $('cMineT').textContent=n?'My page, with my '+entries(n):'My page, with my entries';
+  $('cMineS').textContent=n?'Private. Anyone who gets this file can read every entry, including names, links and notes.':'You have no entries of your own yet. Samples are not included.';
+  $('cName').value=state.owner;$('cNameF').hidden=!n;$('cdlg').showModal();
+}
+function pageFile(items,owner){
+  var h=PAGE.cloneNode(true),id='';
+  h.querySelectorAll('script,style,link').forEach(function(e){if(['mine','app','css'].indexOf(e.id)<0)e.remove()});
+  h.querySelectorAll('meta[name="claude:search"]').forEach(function(e){e.remove()});
+  if(!h.querySelector('meta[http-equiv]')){
+    var m=el('meta');m.setAttribute('http-equiv','Content-Security-Policy');
+    m.content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+    var cs=h.querySelector('meta[charset]');if(cs)cs.after(m);else h.querySelector('head').prepend(m);
+  }
+  while(id.length<12)id+=Math.floor(Math.random()*36).toString(36);
+  h.querySelector('#mine').textContent=JSON.stringify({copy:id,saved:today(),owner:owner,next:items.length?state.next:1,items:items}).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n'+h.outerHTML;
+}
+document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=openCopy});
+$('cform').addEventListener('change',function(){$('cNameF').hidden=!$('cMine').checked});
+$('cCancel').onclick=function(){$('cdlg').close()};
+$('cform').onsubmit=function(ev){
+  ev.preventDefault();var mine=$('cMine').checked,items=mine?ownItems():[],name=mine?$('cName').value.trim():'';
+  $('cdlg').close();
+  if(mine&&name!==state.owner){state.owner=name;save();render()}
+  download(mine?'my-advice-audit-with-entries-'+today()+'.html':'advice-audit-register-empty.html','text/html',pageFile(items,name)).then(function(){
+    toast(mine?'Your page is ready. It contains your '+entries(items.length)+'.':'Empty copy ready. It contains none of your entries.')},noFile);
+};
+if(MINE&&isDate(MINE.saved)){
+  var had=Array.isArray(MINE.items)?MINE.items.length:0;$('copyNote').hidden=false;
+  $('copyNote').textContent=had?'This page was saved on '+nice(MINE.saved)+' with '+entries(had)+' inside the file. Anyone you send the file to can read what is inside. To share the tool without entries, use Save my own page and choose the empty copy.':'This is your own copy of the register. The file itself contains no entries.';
+}
+
+/* ---------- files ---------- */
+function download(name,type,text){
+  if(hosted){
+    if(!saver)return Promise.reject(new Error('unavailable'));
+    return Promise.resolve(saver.save({filename:name,data:new Blob([text],{type:type})}));
+  }
+  var u=URL.createObjectURL(new Blob([text],{type:type})),a=el('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(u)},10000);return Promise.resolve();
+}
+function noFile(){toast('The file was not downloaded. Please try again.')}
+/* A leading = + - or @ would run as a formula in a spreadsheet, so it is made plain text. */
+function cell(v){v=String(v==null?'':v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('csvBtn').onclick=function(){
+  if(!state.items.length){toast('There is nothing to export yet.');return}
+  var head=['ID','Date seen or heard','Claim','Where it came from','Type','Who said it','Link'].concat(CHECKS.map(function(c){return c.n+' (0-2)'}),['Total (of 14)','Verdict','What I found','Useful version','Small test','Review due','Review outcome','Reviewed on','What happened','What I learned','Original wording or notes','Sample entry']);
+  var lines=[head].concat(state.items.map(function(x){var r=x.review||{};
+    return [aid(x),x.date,x.claim,whereOf(x),TYPES[x.type],x.source,x.link].concat(vals(x),[done(x)?total(x):'',VERDICT[verdict(x)],x.facts,x.better,x.test,done(x)?dueDate(x):'',r.outcome?OUT[r.outcome]:'',r.date,r.what,r.lesson,x.text,x.sample?'Yes':'No'])}));
+  download('advice-audit-register-'+today()+'.csv','text/csv;charset=utf-8','\ufeff'+lines.map(function(l){return l.map(cell).join(',')}).join('\r\n')).then(function(){toast('Spreadsheet ready.')},noFile);
+};
+$('jsonBtn').onclick=function(){
+  var day=today();
+  download('advice-audit-backup-'+day+'.json','application/json',JSON.stringify({app:'advice-audit-register',version:1,backup:day,owner:state.owner,next:state.next,items:state.items},null,2)).then(function(){state.backup=day;save();render();toast('Backup ready.')},noFile);
+};
+$('importBtn').onclick=function(){$('importFile').click()};
+$('importFile').onchange=function(){
+  var file=this.files[0],r=new FileReader();this.value='';if(!file)return;
+  r.onload=function(){
+    var s;try{if(JSON.parse(r.result).app!=='advice-audit-register')throw 0;s=parse(r.result)}catch(e){toast('That file is not a backup from this register.');return}
+    function go(){state=s;var ok=save();render();if(ok)toast('Restored '+s.items.length+(s.items.length===1?' entry.':' entries.'))}
+    if(state.items.some(function(x){return !x.sample}))ask('Replace your '+state.items.length+' current entries with the '+s.items.length+' in this backup?','Replace',go);else go();
+  };
+  r.onerror=function(){toast('That file could not be read.')};
+  r.readAsText(file);
+};
+$('sampleBtn').onclick=function(){state.items=samples();state.next=6;save();render()};
+$('startOwn').onclick=function(){dropSamples();save();render();toast('Samples removed.')};
+$('clearBtn').onclick=function(){if(state.items.length)ask('Clear every entry in this browser? This cannot be undone, so download a backup first if you want to keep them.','Clear all',function(){state=blank();save();render()})};
+$('addBtn').onclick=function(){openEntry(null)};
+$('printBtn').hidden=hosted;$('printBtn').onclick=function(){window.print()};
+$('filter').onchange=render;$('q').oninput=render;
+window.addEventListener('storage',function(e){if(e.key===KEY){state=load();render()}});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+
+save();render();
+try{var d=JSON.parse(localStorage.getItem(DRAFT));if(d&&d.v){(d.kind==='review'?openReview:openEntry)(d.id,d.v);toast('Your unsaved typing is back.')}}catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+# Advice Audit Register
+
+**Build #7** in my build-in-public series. It follows [#6a Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register) and [#6b Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register). Those registers audit your own weaknesses and your vendors. This one audits the advice you are given.
+
+> Audit the advice before you follow it. Check the evidence, test one small step, and review what really happened.
+
+**Live:** https://flowstarts2020.github.io/advice-audit-register/
+
+## Why this build
+
+Confident advice with little behind it is everywhere: recycled lists and "comment YES to get it" posts on social media, videos, articles, phone calls, chat groups and everyday conversation. This register slows the decision down. Each piece of advice goes through the same seven checks, gets a verdict, and is reviewed seven days later against what really happened.
+
+### Where advice can come from
+
+There are 12 choices, and **Other** lets you type your own.
+
+| Online | Published | In person or private |
+|---|---|---|
+| LinkedIn | Podcast or radio | Face-to-face conversation |
+| Other social media | Article, blog or newsletter | Phone or video call |
+| Video | Book or course | Chat message or email |
+| AI chatbot | Event or webinar | Other (type your own) |
+
+## The seven checks
+
+Each check scores 0, 1 or 2, so the highest total is 14.
+
+| # | Check | Question | 0 | 1 | 2 |
+|---|---|---|---|---|---|
+| 1 | **Claim** | What exactly does it say will happen? | Vague, nothing to check | Partly clear | Specific enough to check |
+| 2 | **Source** | Has this person done it? | No sign of it | They say so, without proof | Yes, and it can be seen |
+| 3 | **Motive** | What do they gain if I follow it? | A hidden gain, such as a sale or likes | Some gain, stated openly | Little or nothing to gain |
+| 4 | **Evidence** | Can I verify it somewhere independent? | No evidence found | Some, but not confirmed | Yes, I confirmed it |
+| 5 | **Limits** | Do they say when it fails? | Never mentioned | Hinted at | Clearly stated |
+| 6 | **Fit** | Does it match my situation? | No | Partly | Yes |
+| 7 | **Action** | Can I test one step this week at low cost? | Nothing to test | Yes, but slow or costly | Yes, one cheap step |
+
+### Verdicts
+
+| Total | Verdict |
+|---|---|
+| **11 to 14** | Use |
+| **6 to 10** | Test first |
+| **0 to 5** | Discard |
+
+Advice that scores 0 on Evidence can never be higher than Test first.
+
+```mermaid
+flowchart LR
+    A["Log the advice"] --> B["Score seven checks"]
+    B --> C["Verdict"]
+    C --> D["Write the useful version"]
+    D --> E["One small test"]
+    E --> F["Review after 7 days"]
+```
+
+## What it does
+
+- **Register:** each entry gets an ID (A-01, A-02...), the claim in your own words, date, where it came from, type, who said it, an optional link, scores and verdict. You can save an entry now and score it later.
+- **Useful version:** record what you found when you checked, and what better advice would have said.
+- **7-day review:** due entries are marked. Record whether the advice held up and what you learned.
+- **First seven:** a counter for your first seven scored entries, showing whether the checks tell good and shallow advice apart.
+- **Patterns:** the weakest check, the most common types, where the advice came from, and the average score for each person or source.
+- **Search, status filter**, and print or save as PDF.
+- **Save my own page:** download the whole register as one personal file, with your entries inside or empty for sharing.
+- **Spreadsheet download (CSV)**, plus a JSON backup you can restore.
+
+The entries you see at first are invented samples. They are removed when you save your first entry.
+
+## How to use it
+
+1. Open the [live page](https://flowstarts2020.github.io/advice-audit-register/). The entries you see are samples.
+2. Click **+ Add advice** and write the main claim in your own words. Choose where it came from, such as social media, a conversation or a phone call. A link is optional.
+3. Score the seven checks. The verdict appears at the bottom of the form. If you are in a hurry, save now and click **Score** on the entry later.
+4. Write what you found when you checked, what a useful version would have said, and one small test for this week.
+5. Click **Save**. The samples disappear with your first entry.
+6. After seven days the entry shows **Review due**. Click **Review** and record whether the advice held up and what you learned.
+7. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short.
+
+## Save your own copy
+
+Every visitor gets a private register that lives only in their own browser. To keep it as your own page:
+
+1. Click **Save my own page** at the top of the register.
+2. Choose what goes inside:
+   - **My page, with my entries** is for you. Anyone who gets this file can read every entry.
+   - **An empty copy** contains none of your entries. Use this one to share the tool.
+3. If you chose your own page, add a name to show at the top if you like.
+4. Click **Save page**, then open the downloaded `.html` file in your browser. It works offline.
+5. Entries you add after that are kept in that browser, not in the file. Click **Save my own page** again when you want a file with the latest entries.
+
+This works best on a computer.
+
+| Other ways | Best for | Steps |
+|---|---|---|
+| **Back up and restore** | Switching devices | In **Your data**, click **Download backup (JSON)**, then **Restore a backup** on the other device. |
+| **Fork** | Hosting your own version or changing the checks | Click **Fork**, then **Settings → Pages**, and deploy from `main` / root. |
+
+### Good to know
+
+- **Each browser is a separate register.** Use a backup to move it.
+- **Clearing browser data deletes the register.** Download a backup first.
+- **A page saved with your entries is private.** Anyone who gets that file can read every entry. Share the empty copy instead.
+- **New entries stay in the browser, not in the saved file.** Save your page again when you want a file with the latest entries.
+- **Never commit a backup, spreadsheet or page with entries to a public repo.** It can hold names, links and private notes.
+- **Protect private conversations.** For advice from conversations, calls and chats, use a role such as "former colleague" in place of a name, leave out personal details, and write it in your own words.
+- **Judge the advice, not the person.** If you share findings, share totals and patterns without names or screenshots.
+
+## Privacy
+
+Everything is saved only in your browser (localStorage). The app does not send your entries anywhere. The page has a strict Content Security Policy with no outside scripts, fonts or network requests, and all text you enter is shown as plain text. Entries are added by hand, and nothing is collected from any site, call or chat.
+
+## The series
+
+- **#1** [I Ching Clock](https://github.com/flowstarts2020/iching-clock)
+- **#2** [Bible Scripture Clock](https://github.com/flowstarts2020/scripture-clock)
+- **#3** [Probation Clock](https://github.com/flowstarts2020/probation-clock)
+- **#4** [Rise Again Clock](https://github.com/flowstarts2020/rise-again-clock)
+- **#5** [Singapore Cyber Incidents Tracker](https://github.com/flowstarts2020/sg-cyber-incidents)
+- **#6a** [Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register)
+- **#6b** [Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register)
+- **#7** Advice Audit Register (this build)
+
+## Note
+
+This is a tool for reflection. Scores are the user's own judgement and cover only the advice they chose to log. They are not a rating of any person, and nothing here is professional advice.
+
+*Fearless in goals, shameless in authenticity.*
