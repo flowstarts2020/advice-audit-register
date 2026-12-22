@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Advice Audit Register · Build #7</title>
+<title>Advice Audit Register · Build #7b</title>
 <meta name="description" content="A private log for auditing advice. Score advice from any source on seven checks, get a verdict, test it, and review what really happened.">
 <style id="css">
 :root{
@@ -179,7 +179,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
   <div class="in">
     <div class="brand">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5l2.2 2.2 4-4.4"/></svg>
-      <div><b id="brand">Advice Audit Register</b><span>Build #7 · Reflection builds series</span></div>
+      <div><b id="brand">Advice Audit Register</b><span>Build #7b · Reflection builds series</span></div>
     </div>
     <nav aria-label="Sections"><a href="#register">Register</a><a href="#weekly">Weekly reflection</a><a href="#patterns">Patterns</a><a href="#how">How it works</a><a href="#data">Your data</a></nav>
   </div>
@@ -276,7 +276,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
 
   <p class="note">The scores are your own judgement and cover only the advice you chose to log. They are a tool for reflection, not a rating of any person.</p>
 </main>
-<footer>Build #7 in the Reflection builds series · Earlier builds: <a href="https://github.com/flowstarts2020/personal-vulnerability-register">#6a Personal Vulnerability Register</a> · <a href="https://github.com/flowstarts2020/vendor-risk-register">#6b Vendor Risk Register</a> · <a href="https://github.com/flowstarts2020/advice-audit-register">Source on GitHub</a></footer>
+<footer>Build #7b in the Reflection builds series · Quick version: <a href="https://flowstarts2020.github.io/action-sprint/">#7a Action Sprint</a> · Earlier builds: <a href="https://github.com/flowstarts2020/personal-vulnerability-register">#6a Personal Vulnerability Register</a> · <a href="https://github.com/flowstarts2020/vendor-risk-register">#6b Vendor Risk Register</a> · <a href="https://github.com/flowstarts2020/advice-audit-register">Source on GitHub</a></footer>
 <div id="toast" role="status"></div>
 
 <dialog id="cdlg" aria-labelledby="cdlgH">
@@ -529,7 +529,7 @@ function row(x){
 }
 function render(){
   var title=state.owner?state.owner+' · Advice Audit Register':'Advice Audit Register';
-  $('brand').textContent=title;document.title=title+' · Build #7';
+  $('brand').textContent=title;document.title=title+' · Build #7b';
   var it=state.items,scored=it.filter(done),own=scored.filter(function(x){return !x.sample});
   $('sampleBanner').hidden=!it.some(function(x){return x.sample});
   $('sampleBtn').hidden=it.length>0;

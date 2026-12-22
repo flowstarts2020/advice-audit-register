@@ -1,6 +1,6 @@
 # Advice Audit Register
 
-**Build #7** in my build-in-public series. It follows [#6a Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register) and [#6b Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register). Those registers audit your own weaknesses and your vendors. This one audits the advice you are given.
+**Build #7b** in my build-in-public series. For a 30-second decision, start with [#7a Action Sprint](https://github.com/flowstarts2020/action-sprint). This build follows [#6a Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register) and [#6b Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register). Those registers audit your own weaknesses and your vendors. This one audits the advice you are given.
 
 > Audit the advice before you follow it. Check the evidence, test one small step, and review what really happened.
 
@@ -158,7 +158,8 @@ Entries, reflections and backups from the first version still load.
 - **#5** [Singapore Cyber Incidents Tracker](https://github.com/flowstarts2020/sg-cyber-incidents)
 - **#6a** [Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register)
 - **#6b** [Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register)
-- **#7** Advice Audit Register (this build)
+- **#7a** [Action Sprint](https://github.com/flowstarts2020/action-sprint)
+- **#7b** Advice Audit Register (this build)
 
 ## Note
 
