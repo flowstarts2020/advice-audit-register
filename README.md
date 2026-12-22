@@ -110,6 +110,20 @@ The text asks the AI to go through the seven checks, say what it cannot verify, 
 
 Once you paste the text, that AI service's own privacy terms apply. Take out names and private details first.
 
+## The Evidence Agent
+
+Evidence is the slowest check to do well, so I am trying out an AI agent (Claude) for it. I give it one claim, and it traces the source, looks for evidence for and against, and writes a one-page brief with links.
+
+- **It gives no scores.** I read the brief and decide.
+- **It runs for me only, outside the app.** For your own claims, use **Ask my AI** or copy the agent's instructions.
+
+| Folder | What is inside |
+|---|---|
+| [agents](agents/evidence-agent.md) | How the agent works, with instructions you can reuse |
+| [evidence](evidence/README.md) | Finished briefs, and a template for new ones |
+
+The first brief checks a common claim: [are 80% of jobs never advertised?](evidence/80-percent-hidden-jobs.md)
+
 ## A simple routine
 
 | When | Time | What to do |
