@@ -21,6 +21,18 @@ There are 12 choices, and **Other** lets you type your own.
 | Video | Book or course | Chat message or email |
 | AI chatbot | Event or webinar | Other (type your own) |
 
+## The 30-second quick check
+
+Superficial advice tells you what to do, but leaves out how, when it works and how they know. Three yes or no questions catch most of it:
+
+| Question | What to look for |
+|---|---|
+| **Can I act on it today?** | A concrete first step |
+| **Could it be wrong?** | Yes means you can test it, as with "Send five tailored applications a week and track the replies". No means you cannot, as with "Believe in yourself" |
+| **Does it name a limit?** | People with real experience usually know where their advice fails |
+
+Two or more No answers suggest the advice is superficial. You can stop there and save it, or go on to the seven checks. Short advice can still be good, and superficial advice can still be true, so the quick check does not change the verdict.
+
 ## The seven checks
 
 Each check scores 0, 1 or 2, so the highest total is 14.
@@ -47,7 +59,8 @@ Advice that scores 0 on Evidence can never be higher than Test first.
 
 ```mermaid
 flowchart LR
-    A["Log the advice"] --> B["Score seven checks"]
+    A["Log the advice"] --> Q["Quick check"]
+    Q --> B["Score seven checks"]
     B --> C["Verdict"]
     C --> D["Write the useful version"]
     D --> E["One small test"]
@@ -57,6 +70,7 @@ flowchart LR
 ## What it does
 
 - **Register:** each entry gets an ID (A-01, A-02...), the claim in your own words, date, where it came from, type, who said it, an optional link, scores and verdict. You can save an entry now and score it later.
+- **Quick check:** three yes or no questions that flag superficial advice in about 30 seconds. You can filter the register to show it.
 - **Useful version:** record what you found when you checked, and what better advice would have said.
 - **7-day review:** due entries are marked. Record whether the advice held up and what you learned.
 - **Weekly reflection:** shows the days you logged advice this week, and saves your answers to three questions each weekend.
@@ -72,17 +86,18 @@ The entries you see at first are invented samples. They are removed when you sav
 
 1. Open the [live page](https://flowstarts2020.github.io/advice-audit-register/). The entries you see are samples.
 2. Click **+ Add advice** and write the main claim in your own words. Choose where it came from, such as social media, a conversation or a phone call. A link is optional.
-3. Score the seven checks. The verdict appears at the bottom of the form. If you are in a hurry, save now and click **Score** on the entry later.
-4. Write what you found when you checked, what a useful version would have said, and one small test for this week.
-5. Click **Save**. The samples disappear with your first entry.
-6. After seven days the entry shows **Review due**. Click **Review** and record whether the advice held up and what you learned.
-7. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short.
+3. Answer the three quick check questions. If the advice looks superficial, you can save it and move on.
+4. Score the seven checks. The verdict appears at the bottom of the form. If you are in a hurry, save now and click **Score** on the entry later.
+5. Write what you found when you checked, what a useful version would have said, and one small test for this week.
+6. Click **Save**. The samples disappear with your first entry.
+7. After seven days the entry shows **Review due**. Click **Review** and record whether the advice held up and what you learned.
+8. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short.
 
 ## A simple routine
 
 | When | Time | What to do |
 |---|---|---|
-| **Daily** | About 2 minutes | Log one piece of advice and score it. If you are busy, save the claim and score it later. |
+| **Daily** | About 2 minutes | Log one piece of advice and score it. If you are busy, do the quick check, save, and score it later. |
 | **Weekend** | About 15 quiet minutes | Do the reviews that are due, then click **Reflect on this week** and answer three questions. |
 
 The three weekend questions:

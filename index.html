@@ -105,7 +105,7 @@ td,.wrap{overflow-wrap:anywhere}
 .week{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14px}
 .week .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .week p{margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere}.week p b{display:block;color:var(--muted);font-size:13px}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .how p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .data{padding:4px 20px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -136,6 +136,7 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:12px 1
 fieldset legend{float:left;width:100%;padding:0;font-size:15px}
 fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:14px}
 .opts{clear:both;padding-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.yn .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts label{position:relative;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.35;cursor:pointer}
 .opts label b{display:block;font-size:16px}
 .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -160,7 +161,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
   main{padding:24px 16px 40px}.top .in{padding:12px 16px}
   .tile{padding:12px 14px}.tile b{font-size:28px}
   .tools,.tools>*{width:100%}
-  .opts{grid-template-columns:minmax(0,1fr)}
+  #checks .opts{grid-template-columns:minmax(0,1fr)}
   .opts label{display:flex;gap:10px;align-items:baseline;min-height:44px}
   .marks{grid-template-columns:repeat(7,28px)}
 }
@@ -219,7 +220,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
       <div class="tools">
         <input type="search" id="q" placeholder="Search entries" aria-label="Search entries">
         <select id="filter" aria-label="Show entries">
-          <option value="all">All entries</option><option value="due">Review due</option><option value="use">Use</option><option value="test">Test first</option><option value="discard">Discard</option><option value="none">Not fully scored</option><option value="reviewed">Reviewed</option>
+          <option value="all">All entries</option><option value="due">Review due</option><option value="use">Use</option><option value="test">Test first</option><option value="discard">Discard</option><option value="shallow">Looks superficial</option><option value="none">Not fully scored</option><option value="reviewed">Reviewed</option>
         </select>
       </div>
     </div>
@@ -249,6 +250,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
   <section id="how" aria-labelledby="howH">
     <h2 id="howH">How it works</h2>
     <div class="how">
+      <div><b>Quick check</b><p>Three yes or no questions, in about 30 seconds. Two No answers suggest the advice is superficial.</p></div>
       <div><b>Score</b><p>Each of the seven checks gets 0, 1 or 2, so the highest total is 14. You can save an entry now and score it later.</p></div>
       <div><b>Verdict</b><p>11 to 14 is Use. 6 to 10 is Test first. 0 to 5 is Discard. Advice that scores 0 on Evidence can never be higher than Test first.</p></div>
       <div><b>Rewrite</b><p>Write what a useful version would have said. This turns shallow advice into something you can act on.</p></div>
@@ -307,6 +309,10 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
     </div>
     <div class="f" id="linkF"><label for="fLink">Link (optional)</label><input id="fLink" inputmode="url" maxlength="1000" placeholder="https://"></div>
     <div class="f"><label for="fText">Original wording or notes (optional)</label><textarea id="fText" maxlength="5000" placeholder="Paste the post, or note what was said"></textarea></div>
+    <h3>30-second quick check</h3>
+    <p class="hint" style="margin:0">Superficial advice says what to do, but leaves out how, when it works and how they know.</p>
+    <div id="quick" style="display:flex;flex-direction:column;gap:12px"></div>
+    <p class="recap" id="quickOut" aria-live="polite" style="margin:0"></p>
     <h3>The seven checks</h3>
     <div id="checks" style="display:flex;flex-direction:column;gap:12px"></div>
     <h3>Get to something useful</h3>
@@ -361,6 +367,12 @@ var CHECKS=[
   {k:'fit',n:'Fit',q:'Does it match my situation?',o:['No','Partly','Yes']},
   {k:'action',n:'Action',q:'Can I test one step this week at low cost?',o:['Nothing to test','Yes, but slow or costly','Yes, one cheap step']}
 ];
+var QUICK=[
+  {k:'act',n:'Can I act on it today?',q:'Look for a concrete first step.'},
+  {k:'wrong',n:'Could it be wrong?',q:'Yes means you can test it, as with "Send five tailored applications a week and track the replies". No means you cannot, as with "Believe in yourself".'},
+  {k:'limit',n:'Does it name a limit?',q:'People with real experience usually know where their advice fails.'}
+];
+var QOUT={shallow:'Looks superficial',pass:'Worth a full check'};
 var TYPES={bait:'"Comment YES to get it"',recycled:'Recycled list',noevidence:'No evidence',fomo:'Fear of missing out',sales:'Hidden sales pitch',hearsay:'Second-hand story',useful:'Looks useful',other:'Other'};
 var WHERE={linkedin:'LinkedIn',social:'Other social media',video:'Video',podcast:'Podcast or radio',web:'Article, blog or newsletter',book:'Book or course',ai:'AI chatbot',face:'Face-to-face conversation',call:'Phone or video call',chat:'Chat message or email',event:'Event or webinar',other:'Other'};
 var PRIVATE=['face','call','chat'];
@@ -385,16 +397,19 @@ function goodLink(v){try{var u=new URL(v);return u.protocol==='https:'||u.protoc
 function clean(x){
   x=x||{};
   var s={};CHECKS.forEach(function(c){var v=x.scores&&x.scores[c.k];s[c.k]=v===0||v===1||v===2?v:null});
+  var k={};QUICK.forEach(function(c){var v=x.quick&&x.quick[c.k];k[c.k]=typeof v==='boolean'?v:null});
   var r=x.review;
   return {id:parseInt(x.id,10)||0,sample:x.sample===true,claim:str(x.claim,300)||'Untitled',date:isDate(x.date)?x.date:today(),
     type:has(TYPES,x.type)?x.type:'other',where:has(WHERE,x.where)?x.where:'linkedin',place:x.where==='other'?str(x.place,60):'',link:goodLink(x.link)?str(x.link,1000):'',source:str(x.source,80),text:str(x.text,5000),
-    facts:str(x.facts,1500),better:str(x.better,1000),test:str(x.test,200),scores:s,
+    facts:str(x.facts,1500),better:str(x.better,1000),test:str(x.test,200),quick:k,scores:s,
     review:r&&has(OUT,r.outcome)?{outcome:r.outcome,what:str(r.what,1500),lesson:str(r.lesson,1000),date:isDate(r.date)?r.date:today()}:null};
 }
 function vals(x){return CHECKS.map(function(c){return x.scores[c.k]})}
 function done(x){return vals(x).every(function(v){return v!==null})}
 function total(x){return vals(x).reduce(function(a,v){return a+(v||0)},0)}
 function verdict(x){if(!done(x))return 'none';var t=total(x);if(t<=5)return 'discard';return t>=11&&x.scores.evidence>0?'use':'test'}
+/* Two No answers mean superficial. Two Yes answers mean that can no longer happen. */
+function quick(x){var y=0,n=0;QUICK.forEach(function(c){if(x.quick[c.k]===true)y++;if(x.quick[c.k]===false)n++});return n>=2?'shallow':y>=2?'pass':''}
 function dueDate(x){return addDays(x.date,7)}
 function isDue(x){return done(x)&&!x.review&&dueDate(x)<=today()}
 function whereOf(x){return x.place||WHERE[x.where]}
@@ -406,10 +421,10 @@ function samples(){
   function s(a){var o={};CHECKS.forEach(function(c,i){o[c.k]=a[i]});return o}
   return [
    {claim:'Comment YES and get the template that lands interviews in a week',date:addDays(t,-9),type:'bait',source:'Sample: Growth page',scores:s([1,0,0,0,0,1,1]),facts:'No template details, no numbers and no named users.',better:'Show the template first, and say how many people used it and for which roles.'},
-   {claim:'Prepare five work stories in situation, action and result form before an interview',date:addDays(t,-12),type:'useful',where:'face',source:'Sample: Hiring manager',scores:s([2,2,2,1,1,2,2]),facts:'Structured answers are widely recommended in interview guides.',better:'Add an example story and say which roles it suits least.',test:'Write two stories and practise them aloud',review:{outcome:'held',what:'Two written stories made a practice interview easier.',lesson:'Advice with a clear first step is easy to judge.',date:addDays(t,-5)}},
-   {claim:'Ten AI tools that will replace your whole team this year',date:addDays(t,-6),type:'fomo',where:'video',source:'Sample: Growth page',scores:s([1,0,0,0,0,0,1]),better:'Pick one tool, one task, and show the time saved and the errors it made.'},
+   {claim:'Prepare five work stories in situation, action and result form before an interview',date:addDays(t,-12),type:'useful',where:'face',source:'Sample: Hiring manager',quick:{act:true,wrong:true,limit:false},scores:s([2,2,2,1,1,2,2]),facts:'Structured answers are widely recommended in interview guides.',better:'Add an example story and say which roles it suits least.',test:'Write two stories and practise them aloud',review:{outcome:'held',what:'Two written stories made a practice interview easier.',lesson:'Advice with a clear first step is easy to judge.',date:addDays(t,-5)}},
+   {claim:'Ten AI tools that will replace your whole team this year',date:addDays(t,-6),type:'fomo',where:'video',source:'Sample: Growth page',quick:{act:false,wrong:false,limit:false},scores:s([1,0,0,0,0,0,1]),better:'Pick one tool, one task, and show the time saved and the errors it made.'},
    {claim:'Block the first hour of the day for your hardest task',date:addDays(t,-8),type:'recycled',where:'web',source:'Sample: Productivity writer',scores:s([2,1,1,1,0,2,2]),better:'Say who it does not suit, such as people with early meetings or shift work.',test:'Try it on three mornings and count finished tasks'},
-   {claim:'A friend of a friend doubled their salary with one certificate, so you should take it too',date:addDays(t,-2),type:'hearsay',where:'call',source:'Sample: Former classmate',scores:{claim:1,source:0}}
+   {claim:'A friend of a friend doubled their salary with one certificate, so you should take it too',date:addDays(t,-2),type:'hearsay',where:'call',source:'Sample: Former classmate',quick:{act:true,wrong:false,limit:false},scores:{claim:1,source:0}}
   ].map(function(x,i){x.id=i+1;x.sample=true;return clean(x)});
 }
 function monday(d){var p=d.split('-'),n=new Date(+p[0],p[1]-1,+p[2]).getDay();return addDays(d,-((n+6)%7))}
@@ -486,7 +501,7 @@ function row(x){
   d.setAttribute('aria-label',CHECKS.map(function(c){var s=x.scores[c.k];return c.n+' '+(s===null?'not scored':s)}).join(', '));
   CHECKS.forEach(function(c){var s=x.scores[c.k],m=el('span',s===null?'mx':'m'+s,s===null?'-':s);m.title=c.n+': '+(s===null?'not scored':c.o[s]);d.appendChild(m)});
   td.appendChild(d);td.appendChild(el('div','tot',done(x)?total(x)+' of 14':vals(x).filter(function(s){return s!==null}).length+' of 7 scored'));tr.appendChild(td);
-  td=el('td');td.appendChild(el('span','chip v-'+v,VERDICT[v]));tr.appendChild(td);
+  td=el('td');td.appendChild(el('span','chip v-'+v,VERDICT[v]));if(quick(x))td.appendChild(el('div','sub','Quick check: '+QOUT[quick(x)].toLowerCase()));tr.appendChild(td);
   td=el('td');
   if(x.review){td.appendChild(el('span','chip o-'+x.review.outcome,OUT[x.review.outcome]));if(x.review.lesson)td.appendChild(el('div','sub',x.review.lesson))}
   else if(!done(x))td.appendChild(el('span','sub','Finish scoring first'));
@@ -523,7 +538,7 @@ function render(){
 
   var f=$('filter').value,q=$('q').value.trim().toLowerCase(),tb=$('rows');tb.textContent='';
   var shown=it.filter(function(x){
-    var ok=f==='all'||(f==='due'?isDue(x):f==='reviewed'?!!x.review:verdict(x)===f);
+    var ok=f==='all'||(f==='due'?isDue(x):f==='reviewed'?!!x.review:f==='shallow'?quick(x)==='shallow':verdict(x)===f);
     return ok&&(!q||[aid(x),x.claim,x.source,x.text,x.facts,x.better,x.test,TYPES[x.type],whereOf(x),x.review?x.review.what+' '+x.review.lesson:''].join(' ').toLowerCase().indexOf(q)>=0);
   }).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id});
   shown.forEach(function(x){tb.appendChild(row(x))});
@@ -574,17 +589,24 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 var editing=null,dirty=false;
 Object.keys(TYPES).forEach(function(k){var o=el('option',null,TYPES[k]);o.value=k;$('fType').appendChild(o)});
 Object.keys(WHERE).forEach(function(k){var o=el('option',null,WHERE[k]);o.value=k;$('fWhere').appendChild(o)});
+QUICK.forEach(function(c){
+  var fs=el('fieldset','yn'),lg=el('legend',null,c.n),box=el('div','opts');lg.appendChild(el('span',null,c.q));fs.appendChild(lg);
+  [['No','l0'],['Yes','l2']].forEach(function(o){var l=el('label',o[1]),i=el('input');i.type='radio';i.name='q_'+c.k;i.value=o[0];i.id='q_'+c.k+o[0];l.appendChild(i);l.appendChild(el('b',null,o[0]));box.appendChild(l)});
+  fs.appendChild(box);$('quick').appendChild(fs);
+});
 CHECKS.forEach(function(c,n){
   var fs=el('fieldset'),lg=el('legend',null,(n+1)+'. '+c.n),box=el('div','opts');lg.appendChild(el('span',null,c.q));fs.appendChild(lg);
   c.o.forEach(function(t,i){var l=el('label','l'+i),r=el('input');r.type='radio';r.name='c_'+c.k;r.value=i;r.id='c_'+c.k+i;l.appendChild(r);l.appendChild(el('b',null,i));l.appendChild(el('span',null,t));box.appendChild(l)});
   fs.appendChild(box);$('checks').appendChild(fs);
 });
 function readForm(){
-  var x={scores:{}};FIELDS.forEach(function(k){x[k]=$('f'+cap(k)).value.trim()});
+  var x={scores:{},quick:{}};QUICK.forEach(function(c){x.quick[c.k]=$('q_'+c.k+'Yes').checked?true:$('q_'+c.k+'No').checked?false:null});FIELDS.forEach(function(k){x[k]=$('f'+cap(k)).value.trim()});
   CHECKS.forEach(function(c){var r=document.querySelector('input[name=c_'+c.k+']:checked');x.scores[c.k]=r?+r.value:null});return x;
 }
 function live(){
-  var x=readForm(),n=vals(x).filter(function(v){return v!==null}).length,p=$('live');p.textContent='';$('tip').hidden=PRIVATE.indexOf(x.where)<0;$('placeF').hidden=x.where!=='other';
+  var x=readForm(),n=vals(x).filter(function(v){return v!==null}).length,p=$('live');p.textContent='';
+  var k=quick(x);$('quickOut').textContent=k==='shallow'?'Looks superficial: at least two of the three answers are No. You can save it now, or go on to the seven checks to be sure. It may still be true.':k==='pass'?'Worth a full check. Passing does not make it right, so use the seven checks below.':'Two No answers suggest the advice is superficial. You can skip this and go straight to the seven checks.';
+  $('tip').hidden=PRIVATE.indexOf(x.where)<0;$('placeF').hidden=x.where!=='other';
   if(n<7){p.textContent=n+' of 7 checks scored. You can save now and finish later.';return}
   var v=verdict(x);p.appendChild(el('span','chip v-'+v,VERDICT[v]));p.appendChild(document.createTextNode(' '+total(x)+' of 14'+(v==='test'&&total(x)>=11?'. No evidence yet, so test it first.':'')));
 }
@@ -596,6 +618,7 @@ function openEntry(id,draft){
   $('fDate').max=today();$('fLink').setCustomValidity('');
   FIELDS.forEach(function(k){$('f'+cap(k)).value=v[k]||''});
   CHECKS.forEach(function(c){[0,1,2].forEach(function(i){$('c_'+c.k+i).checked=!!v.scores&&v.scores[c.k]===i})});
+  QUICK.forEach(function(c){var a=v.quick&&v.quick[c.k];$('q_'+c.k+'Yes').checked=a===true;$('q_'+c.k+'No').checked=a===false});
   live();$('dlg').showModal();$('dlg').scrollTop=0;$('fClaim').focus();
 }
 function openReview(id,draft){
@@ -708,9 +731,9 @@ function noFile(){toast('The file was not downloaded. Please try again.')}
 function cell(v){v=String(v==null?'':v);if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 $('csvBtn').onclick=function(){
   if(!state.items.length){toast('There is nothing to export yet.');return}
-  var head=['ID','Date seen or heard','Claim','Where it came from','Type','Who said it','Link'].concat(CHECKS.map(function(c){return c.n+' (0-2)'}),['Total (of 14)','Verdict','What I found','Useful version','Small test','Review due','Review outcome','Reviewed on','What happened','What I learned','Original wording or notes','Sample entry']);
+  var head=['ID','Date seen or heard','Claim','Where it came from','Type','Who said it','Link'].concat(QUICK.map(function(c){return c.n}),['Quick check'],CHECKS.map(function(c){return c.n+' (0-2)'}),['Total (of 14)','Verdict','What I found','Useful version','Small test','Review due','Review outcome','Reviewed on','What happened','What I learned','Original wording or notes','Sample entry']);
   var lines=[head].concat(state.items.map(function(x){var r=x.review||{};
-    return [aid(x),x.date,x.claim,whereOf(x),TYPES[x.type],x.source,x.link].concat(vals(x),[done(x)?total(x):'',VERDICT[verdict(x)],x.facts,x.better,x.test,done(x)?dueDate(x):'',r.outcome?OUT[r.outcome]:'',r.date,r.what,r.lesson,x.text,x.sample?'Yes':'No'])}));
+    return [aid(x),x.date,x.claim,whereOf(x),TYPES[x.type],x.source,x.link].concat(QUICK.map(function(c){var a=x.quick[c.k];return a===null?'':a?'Yes':'No'}),[quick(x)?QOUT[quick(x)]:''],vals(x),[done(x)?total(x):'',VERDICT[verdict(x)],x.facts,x.better,x.test,done(x)?dueDate(x):'',r.outcome?OUT[r.outcome]:'',r.date,r.what,r.lesson,x.text,x.sample?'Yes':'No'])}));
   download('advice-audit-register-'+today()+'.csv','text/csv;charset=utf-8','\ufeff'+lines.map(function(l){return l.map(cell).join(',')}).join('\r\n')).then(function(){toast('Spreadsheet ready.')},noFile);
 };
 $('jsonBtn').onclick=function(){
