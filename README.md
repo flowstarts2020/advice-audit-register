@@ -8,7 +8,7 @@
 
 ## Why this build
 
-Confident advice with little behind it is everywhere: recycled lists and "comment YES to get it" posts on social media, videos, articles, phone calls, chat groups and everyday conversation. This register slows the decision down. Each piece of advice goes through the same seven checks, gets a verdict, and is reviewed seven days later against what really happened.
+Confident advice with little behind it is everywhere: recycled lists and "comment YES to get it" posts on social media, videos, articles, phone calls, chat groups and everyday conversation. This register slows the decision down. Each piece of advice goes through the same seven checks, gets a verdict, and is reviewed after a small test against what really happened.
 
 ### Where advice can come from
 
@@ -44,7 +44,7 @@ Each check scores 0, 1 or 2, so the highest total is 14.
 | 3 | **Motive** | What do they gain if I follow it? | A hidden gain, such as a sale or likes | Some gain, stated openly | Little or nothing to gain |
 | 4 | **Evidence** | Can I verify it somewhere independent? | No evidence found | Some, but not confirmed | Yes, I confirmed it |
 | 5 | **Limits** | Do they say when it fails? | Never mentioned | Hinted at | Clearly stated |
-| 6 | **Fit** | Does it match my situation? | No | Partly | Yes |
+| 6 | **Fit** | Does it match my situation and the real cause of my problem? | No | Partly | Yes |
 | 7 | **Action** | Can I test one step this week at low cost? | Nothing to test | Yes, but slow or costly | Yes, one cheap step |
 
 ### Verdicts
@@ -55,12 +55,12 @@ Each check scores 0, 1 or 2, so the highest total is 14.
 | **6 to 10** | Test first |
 | **0 to 5** | Discard |
 
-Advice that scores 0 on Evidence can never be higher than Test first.
+Advice that scores 0 on Evidence, Fit or Action can never be higher than Test first, whatever its total. Advice can be well supported and still be wrong for you.
 
 ### How advice moves through the register
 
 <p align="center">
-  <img src="flow.svg" width="460" alt="Flow chart in seven steps. 1. Log the advice: From a post, a video, a call or a chat. 2. Quick check: Three yes or no questions, 30 seconds. 3. Score the seven checks: 0, 1 or 2 each, up to 14. 4. Get the verdict: Use, Test first or Discard. 5. Write the useful version: What good advice would have said. 6. Try one small test: A cheap step you can do this week. 7. Review after 7 days: Did it hold up? What did you learn? After the quick check, two No answers mean the advice looks superficial: save it and stop, or carry on to be sure.">
+  <img src="flow.svg" width="460" alt="Flow chart in seven steps. 1. Log the advice: From a post, a video, a call or a chat. 2. Quick check: Three yes or no questions, 30 seconds. 3. Score the seven checks: 0, 1 or 2 each, up to 14. 4. Get the verdict: Use, Test first or Discard. 5. Write the useful version: What good advice would have said. 6. Try one small test: Choose when and where you will do it. 7. Review the result: After 7, 30 or 90 days. Did it hold up? After the quick check, two No answers mean the advice looks superficial: save it and stop, or carry on to be sure.">
 </p>
 
 ## What it does
@@ -68,7 +68,9 @@ Advice that scores 0 on Evidence can never be higher than Test first.
 - **Register:** each entry gets an ID (A-01, A-02...), the claim in your own words, date, where it came from, type, who said it, an optional link, scores and verdict. You can save an entry now and score it later.
 - **Quick check:** three yes or no questions that flag superficial advice in about 30 seconds. You can filter the register to show it.
 - **Useful version:** record what you found when you checked, and what better advice would have said.
-- **7-day review:** due entries are marked. Record whether the advice held up and what you learned.
+- **Small test:** write one cheap step, when and where you will do it, and the day it starts. If you leave the start blank, it starts the day you finish scoring.
+- **Review after 7, 30 or 90 days:** counted from the day the test starts. Due entries are marked. Record whether the advice held up, did not, or left you worse off, the time it cost you, and what you learned.
+- **Were your verdicts right?** Results for Use, Test first and Discard side by side, with the time you recorded. Each result uses the verdict you had when you reviewed it, so later edits do not change it.
 - **Weekly reflection:** shows the days you logged advice this week, and saves your answers to three questions each weekend.
 - **First seven:** a counter for your first seven scored entries, showing whether the checks tell good and shallow advice apart.
 - **Patterns:** the weakest check, the most common types, where the advice came from, and the average score for each person or source.
@@ -84,10 +86,10 @@ The entries you see at first are invented samples. They are removed when you sav
 2. Click **+ Add advice** and write the main claim in your own words. Choose where it came from, such as social media, a conversation or a phone call. A link is optional.
 3. Answer the three quick check questions. If the advice looks superficial, you can save it and move on.
 4. Score the seven checks. The verdict appears at the bottom of the form. If you are in a hurry, save now and click **Score** on the entry later.
-5. Write what you found when you checked, what a useful version would have said, and one small test for this week.
+5. Write what you found when you checked, what a useful version would have said, and one small test. Say when and where you will do it, and choose a review after 7, 30 or 90 days.
 6. Click **Save**. The samples disappear with your first entry.
-7. After seven days the entry shows **Review due**. Click **Review** and record whether the advice held up and what you learned.
-8. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short.
+7. When the time is up, the entry shows **Review due**. Click **Review** and record whether the advice held up, the time it cost you and what you learned.
+8. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short and whether your verdicts were right.
 
 ## A simple routine
 
@@ -136,6 +138,16 @@ This works best on a computer.
 ## Privacy
 
 Everything is saved only in your browser (localStorage). The app does not send your entries anywhere. The page has a strict Content Security Policy with no outside scripts, fonts or network requests, and all text you enter is shown as plain text. Entries are added by hand, and nothing is collected from any site, call or chat.
+
+## What changed in version 2
+
+- Advice that scores 0 on Fit or Action is now **Test first** at best. Entries saved earlier follow the new rule, so some may move from Use to Test first.
+- Fit now also asks about the real cause of your problem.
+- Reviews count from the day the test starts, after 7, 30 or 90 days. Entries scored earlier keep their old review date.
+- Reviews can record "Left me worse off" and the time spent, and Patterns shows results for each verdict.
+- You now choose where advice came from each time. It no longer starts on LinkedIn.
+
+Entries, reflections and backups from the first version still load.
 
 ## The series
 
