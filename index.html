@@ -98,7 +98,14 @@ td,.wrap{overflow-wrap:anywhere}
 .src{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .src:first-child{border-top:0}
 
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:460px;margin-bottom:12px}
+.days span{border-radius:8px;background:#F1F5F9;color:var(--muted);text-align:center;font-size:13px;padding:6px 0}
+.days b{display:block;font-size:16px;color:inherit}
+.days .on{background:#CCFBF1;color:#115E59}.days .now{box-shadow:inset 0 0 0 2px var(--teal)}
+.week{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14px}
+.week .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.week p{margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere}.week p b{display:block;color:var(--muted);font-size:13px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:14px}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .how p{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .data{padding:4px 20px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -173,7 +180,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5l2.2 2.2 4-4.4"/></svg>
       <div><b id="brand">Advice Audit Register</b><span>Build #7 · Reflection builds series</span></div>
     </div>
-    <nav aria-label="Sections"><a href="#register">Register</a><a href="#patterns">Patterns</a><a href="#how">How it works</a><a href="#data">Your data</a></nav>
+    <nav aria-label="Sections"><a href="#register">Register</a><a href="#weekly">Weekly reflection</a><a href="#patterns">Patterns</a><a href="#how">How it works</a><a href="#data">Your data</a></nav>
   </div>
 </header>
 
@@ -223,6 +230,15 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
     <div class="empty" id="empty" hidden></div>
   </section>
 
+  <section class="panel" id="weekly" aria-labelledby="wkH">
+    <div class="ph"><h2 id="wkH">Weekly reflection</h2><button class="btn small" id="wkBtn" type="button"></button></div>
+    <div class="body">
+      <div class="days" id="days" role="img"></div>
+      <p class="note" id="wkP"></p>
+      <div id="weeks"></div>
+    </div>
+  </section>
+
   <section class="cols" id="patterns" aria-label="Patterns">
     <div class="finding"><h2>Your evidence so far</h2><div id="finding"></div></div>
     <div class="panel"><div class="ph"><h2>Where advice falls short</h2></div><div class="body" id="checkBars"></div></div>
@@ -236,6 +252,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
       <div><b>Score</b><p>Each of the seven checks gets 0, 1 or 2, so the highest total is 14. You can save an entry now and score it later.</p></div>
       <div><b>Verdict</b><p>11 to 14 is Use. 6 to 10 is Test first. 0 to 5 is Discard. Advice that scores 0 on Evidence can never be higher than Test first.</p></div>
       <div><b>Rewrite</b><p>Write what a useful version would have said. This turns shallow advice into something you can act on.</p></div>
+      <div><b>Reflect</b><p>Log one piece of advice a day. At the weekend, do the reviews that are due and answer three questions about your week.</p></div>
       <div><b>Review</b><p>After seven days, record whether the advice held up and what you learned. This shows whether your verdicts were right.</p></div>
     </div>
   </section>
@@ -251,7 +268,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
       <button class="btn small" type="button" data-copy>Save my own page</button>
       <button class="btn small danger" id="clearBtn" type="button">Clear all</button>
     </div>
-    <div class="body"><p class="note">Your register is saved only in this browser on this device, and this page does not send it anywhere. Clearing your browser data deletes it, so download a backup regularly. The spreadsheet is for reading and analysis. Only the JSON backup can be restored here.</p></div>
+    <div class="body"><p class="note">Your register is saved only in this browser on this device, and this page does not send it anywhere. Clearing your browser data deletes it, so download a backup regularly. The spreadsheet is for reading and analysis. Only the JSON backup can be restored here, and it includes your weekly reflections.</p></div>
   </section>
 
   <p class="note">The scores are your own judgement and cover only the advice you chose to log. They are a tool for reflection, not a rating of any person.</p>
@@ -265,7 +282,7 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
     <p class="note">This saves the whole register as one file that opens in a browser, even offline. Choose what goes inside.</p>
     <div class="pick">
       <label><input type="radio" name="copy" value="mine" id="cMine"><span><b id="cMineT"></b><span id="cMineS"></span></span></label>
-      <label><input type="radio" name="copy" value="empty" id="cEmpty"><span><b>An empty copy</b><span>Contains none of your entries. Use this one to share the tool.</span></span></label>
+      <label><input type="radio" name="copy" value="empty" id="cEmpty"><span><b>An empty copy</b><span>Contains none of your entries or reflections. Use this one to share the tool.</span></span></label>
     </div>
     <div class="f" id="cNameF"><label for="cName">Name to show on the page (optional)</label><input id="cName" maxlength="40" autocomplete="off"></div>
     <p class="note">After you open the saved page, new entries are kept in that browser and not in the file. Save your page again whenever you want a file with the latest entries. It works best on a computer.</p>
@@ -308,6 +325,18 @@ fieldset legend span{display:block;font-weight:400;color:var(--muted);font-size:
     <div class="f"><label for="rWhat">What happened</label><textarea id="rWhat" maxlength="1500"></textarea></div>
     <div class="f"><label for="rLesson">What I learned</label><textarea id="rLesson" maxlength="1000" placeholder="Was your verdict right? What would you check sooner next time?"></textarea></div>
     <div class="foot"><div class="acts"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary" type="submit">Save review</button></div></div>
+  </form>
+</dialog>
+
+<dialog id="wdlg" aria-labelledby="wdlgH">
+  <form id="wform">
+    <h2 id="wdlgH">Weekly reflection</h2>
+    <div class="f"><label for="wWeek">Week</label><select id="wWeek"></select></div>
+    <div class="recap" id="wRecap"></div>
+    <div class="f"><label for="wTried">Which advice did I try, and what happened?</label><textarea id="wTried" maxlength="1500"></textarea></div>
+    <div class="f"><label for="wSource">Which source gave me the most useful advice, and which wasted my time?</label><textarea id="wSource" maxlength="1500"></textarea></div>
+    <div class="f"><label for="wNext">What one thing will I act on, or stop following, next week?</label><textarea id="wNext" maxlength="1500"></textarea></div>
+    <div class="foot"><div class="acts"><button class="btn" type="button" data-cancel>Cancel</button><button class="btn primary" type="submit">Save reflection</button></div></div>
   </form>
 </dialog>
 
@@ -371,7 +400,7 @@ function isDue(x){return done(x)&&!x.review&&dueDate(x)<=today()}
 function whereOf(x){return x.place||WHERE[x.where]}
 function aid(x){return 'A-'+pad(x.id)}
 
-function blank(){return {items:[],next:1,backup:'',owner:''}}
+function blank(){return {items:[],next:1,backup:'',owner:'',weeks:[]}}
 function samples(){
   var t=today();
   function s(a){var o={};CHECKS.forEach(function(c,i){o[c.k]=a[i]});return o}
@@ -383,12 +412,19 @@ function samples(){
    {claim:'A friend of a friend doubled their salary with one certificate, so you should take it too',date:addDays(t,-2),type:'hearsay',where:'call',source:'Sample: Former classmate',scores:{claim:1,source:0}}
   ].map(function(x,i){x.id=i+1;x.sample=true;return clean(x)});
 }
+function monday(d){var p=d.split('-'),n=new Date(+p[0],p[1]-1,+p[2]).getDay();return addDays(d,-((n+6)%7))}
+function cleanWeeks(a){
+  var seen={};
+  return (Array.isArray(a)?a:[]).filter(function(w){if(!w||!isDate(w.week))return false;var k=monday(w.week);if(seen[k])return false;return seen[k]=true})
+    .map(function(w){return {week:monday(w.week),date:isDate(w.date)?w.date:today(),tried:str(w.tried,1500),source:str(w.source,1500),next:str(w.next,1500)}})
+    .sort(function(x,y){return x.week<y.week?1:-1});
+}
 function parse(raw){
   var d=JSON.parse(raw);if(!d||!Array.isArray(d.items))throw new Error('shape');
   var max=0,seen={},items=d.items.map(clean);
   items.forEach(function(x){max=Math.max(max,x.id)});
   items.forEach(function(x){if(x.id<1||seen[x.id])x.id=++max;seen[x.id]=1});
-  return {items:items,next:Math.max(max+1,parseInt(d.next,10)||1),backup:isDate(d.backup)?d.backup:'',owner:str(d.owner,40)};
+  return {items:items,next:Math.max(max+1,parseInt(d.next,10)||1),backup:isDate(d.backup)?d.backup:'',owner:str(d.owner,40),weeks:cleanWeeks(d.weeks)};
 }
 function seeded(){if(MINE){try{return parse(JSON.stringify(MINE))}catch(e){return blank()}}var s=blank();s.items=samples();s.next=s.items.length+1;return s}
 function load(){
@@ -409,7 +445,30 @@ function dropSamples(){
   if(!state.items.length)state.next=1;
 }
 
+function weekOf(k){return state.weeks.find(function(w){return w.week===k})}
+function inWeek(d,k){return d>=k&&d<=addDays(k,6)}
 /* ---------- drawing ---------- */
+var QS=[['tried','Advice I tried, and what happened'],['source','Most useful source, and what wasted my time'],['next','One thing for next week']];
+var openWeeks=3;
+function drawWeek(){
+  var k=monday(today()),own=ownItems(),wk=weekOf(k),end=today()>=addDays(k,5),on=0,b=$('days');b.textContent='';
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(n,i){
+    var d=addDays(k,i),c=own.filter(function(x){return x.date===d}).length,e=el('span',(c?'on ':'')+(d===today()?'now':''),n);if(c)on++;e.appendChild(el('b',null,c||'-'));b.appendChild(e)});
+  b.setAttribute('aria-label','Advice logged on '+on+' of 7 days this week');
+  var due=state.items.filter(isDue).length;
+  $('wkP').textContent=wk?'You have reflected on this week. You can still edit it.':end?'It is the weekend. '+(due===1?'1 review is due. ':due?due+' reviews are due. ':'')+'Take 15 quiet minutes to do your reviews and answer three questions.':'Log one piece of advice a day. It takes about two minutes. Reflect at the weekend, when it is quiet.';
+  $('wkBtn').textContent=wk?'Edit this week':'Reflect on this week';$('wkBtn').classList.toggle('primary',end&&!wk);
+  b=$('weeks');b.textContent='';
+  state.weeks.slice(0,openWeeks).forEach(function(w){
+    var d=el('div','week'),h=el('div','hd'),a=el('div','rowact noprint'),name=weekName(w.week);
+    h.appendChild(el('b',null,name));
+    a.appendChild(btn('Edit','Edit reflection for '+name,function(){openWeek(w.week)}));
+    a.appendChild(btn('Delete','Delete reflection for '+name,function(){ask('Delete the reflection for '+name+'? This cannot be undone.','Delete',function(){state.weeks=state.weeks.filter(function(y){return y.week!==w.week});save();render()})},'danger'));
+    h.appendChild(a);d.appendChild(h);d.appendChild(el('div','sub','Written '+nice(w.date)));
+    QS.forEach(function(q){if(w[q[0]]){var p=el('p');p.appendChild(el('b',null,q[1]));p.appendChild(document.createTextNode(w[q[0]]));d.appendChild(p)}});b.appendChild(d)});
+  if(state.weeks.length>openWeeks){var m=btn('Show all '+state.weeks.length+' reflections','Show all reflections',function(){openWeeks=1e9;render()});m.style.marginTop='14px';b.appendChild(m)}
+}
+function weekName(k){return nice(k)+' to '+nice(addDays(k,6))}
 function bar(label,pct,n,cls){
   var b=el('div','bar '+(cls||''));b.appendChild(el('span',null,label));
   var t=el('span','track'),i=el('i');i.style.width=pct+'%';t.appendChild(i);b.appendChild(t);b.appendChild(el('span','n',n));return b;
@@ -459,6 +518,8 @@ function render(){
     var ts=own.slice().sort(function(a,b){return a.id-b.id}).slice(0,7).map(total),lo=Math.min.apply(0,ts),hi=Math.max.apply(0,ts);
     $('sevenP').textContent='Totals run from '+lo+' to '+hi+' of 14. '+(hi-lo>=5?'The checks are telling advice apart.':'That is a narrow range. If you logged both good and shallow advice, the checks need sharpening.');
   }
+
+  drawWeek();
 
   var f=$('filter').value,q=$('q').value.trim().toLowerCase(),tb=$('rows');tb.textContent='';
   var shown=it.filter(function(x){
@@ -546,12 +607,33 @@ function openReview(id,draft){
   $('rdlg').showModal();$('rOut').focus();
 }
 function readReview(){return {outcome:$('rOut').value,what:$('rWhat').value.trim(),lesson:$('rLesson').value.trim()}}
+function readWeek(){return {week:$('wWeek').value,tried:$('wTried').value.trim(),source:$('wSource').value.trim(),next:$('wNext').value.trim()}}
+function weekRecap(){
+  var k=$('wWeek').value,l=ownItems().filter(function(x){return inWeek(x.date,k)}),rv=ownItems().filter(function(x){return x.review&&inWeek(x.review.date,k)}),due=state.items.filter(isDue).length;
+  $('wRecap').textContent='Logged: '+l.length+'. Discarded: '+l.filter(function(x){return verdict(x)==='discard'}).length+'. Reviews done: '+rv.length+'. Reviews still due: '+due+'.';
+}
+function fillWeek(v){$('wTried').value=v.tried||'';$('wSource').value=v.source||'';$('wNext').value=v.next||'';weekRecap()}
+function openWeek(k,draft){
+  var now=monday(today()),list=[now,addDays(now,-7)];if(!isDate(k))k=now;if(list.indexOf(k)<0)list.push(k);
+  $('wWeek').textContent='';list.forEach(function(w,i){var o=el('option',null,(i===0?'This week, ':i===1?'Last week, ':'')+weekName(w));o.value=w;$('wWeek').appendChild(o)});
+  editing=k;dirty=!!draft;$('wWeek').value=k;$('wWeek').disabled=!!draft;$('wTried').setCustomValidity('');
+  fillWeek(draft||weekOf(k)||{});$('wdlg').showModal();$('wTried').focus();
+}
 /* Unsaved typing is kept, so a reload or closed tab does not lose it. */
-function keepDraft(kind){dirty=true;try{localStorage.setItem(DRAFT,JSON.stringify({kind:kind,id:editing,v:kind==='entry'?readForm():readReview()}))}catch(e){}}
+function keepDraft(kind){dirty=true;try{localStorage.setItem(DRAFT,JSON.stringify({kind:kind,id:editing,v:kind==='entry'?readForm():kind==='week'?readWeek():readReview()}))}catch(e){}}
 function endDialog(d){dirty=false;try{localStorage.removeItem(DRAFT)}catch(e){}d.close()}
 $('form').addEventListener('input',function(e){if(e.target===$('fLink'))e.target.setCustomValidity('');live();keepDraft('entry')});
 $('rform').addEventListener('input',function(){keepDraft('review')});
-[$('dlg'),$('rdlg')].forEach(function(d){
+$('wWeek').addEventListener('input',function(e){e.stopPropagation();editing=this.value;fillWeek(weekOf(editing)||{})});
+$('wform').addEventListener('input',function(){$('wTried').setCustomValidity('');$('wWeek').disabled=true;keepDraft('week')});
+$('wkBtn').onclick=function(){openWeek(monday(today()))};
+$('wform').onsubmit=function(ev){
+  ev.preventDefault();var w=readWeek(),old=weekOf(w.week);
+  if(!w.tried&&!w.source&&!w.next){$('wTried').setCustomValidity('Answer at least one question.');$('wTried').reportValidity();return}
+  w.date=old?old.date:today();state.weeks=cleanWeeks([w].concat(state.weeks));
+  var ok=save();endDialog($('wdlg'));render();if(ok)toast('Reflection saved.');
+};
+[$('dlg'),$('rdlg'),$('wdlg')].forEach(function(d){
   function cancel(){if(!dirty)endDialog(d);else ask('Discard what you typed?','Discard',function(){endDialog(d)})}
   d.addEventListener('cancel',function(e){if(e.target===d){e.preventDefault();cancel()}});
   d.querySelector('[data-cancel]').onclick=cancel;
@@ -576,14 +658,15 @@ $('rform').onsubmit=function(ev){
 /* ---------- own page ---------- */
 function ownItems(){return state.items.filter(function(x){return !x.sample})}
 function entries(n){return n+(n===1?' entry':' entries')}
+function contents(n,w){return entries(n)+(w?' and '+w+(w===1?' weekly reflection':' weekly reflections'):'')}
 function openCopy(){
-  var n=ownItems().length;
+  var w=state.weeks.length,n=ownItems().length+w;
   $('cMine').disabled=!n;$('cMine').checked=n>0;$('cEmpty').checked=!n;
-  $('cMineT').textContent=n?'My page, with my '+entries(n):'My page, with my entries';
-  $('cMineS').textContent=n?'Private. Anyone who gets this file can read every entry, including names, links and notes.':'You have no entries of your own yet. Samples are not included.';
+  $('cMineT').textContent=n?'My page, with my '+contents(n-w,w):'My page, with my entries';
+  $('cMineS').textContent=n?'Private. Anyone who gets this file can read everything in it, including names, links and notes.':'You have nothing of your own saved yet. Samples are not included.';
   $('cName').value=state.owner;$('cNameF').hidden=!n;$('cdlg').showModal();
 }
-function pageFile(items,owner){
+function pageFile(items,owner,weeks){
   var h=PAGE.cloneNode(true),id='';
   h.querySelectorAll('script,style,link').forEach(function(e){if(['mine','app','css'].indexOf(e.id)<0)e.remove()});
   h.querySelectorAll('meta[name="claude:search"]').forEach(function(e){e.remove()});
@@ -593,22 +676,22 @@ function pageFile(items,owner){
     var cs=h.querySelector('meta[charset]');if(cs)cs.after(m);else h.querySelector('head').prepend(m);
   }
   while(id.length<12)id+=Math.floor(Math.random()*36).toString(36);
-  h.querySelector('#mine').textContent=JSON.stringify({copy:id,saved:today(),owner:owner,next:items.length?state.next:1,items:items}).replace(/</g,'\\u003c');
+  h.querySelector('#mine').textContent=JSON.stringify({copy:id,saved:today(),owner:owner,next:items.length?state.next:1,items:items,weeks:weeks}).replace(/</g,'\\u003c');
   return '<!DOCTYPE html>\n'+h.outerHTML;
 }
 document.querySelectorAll('[data-copy]').forEach(function(b){b.onclick=openCopy});
 $('cform').addEventListener('change',function(){$('cNameF').hidden=!$('cMine').checked});
 $('cCancel').onclick=function(){$('cdlg').close()};
 $('cform').onsubmit=function(ev){
-  ev.preventDefault();var mine=$('cMine').checked,items=mine?ownItems():[],name=mine?$('cName').value.trim():'';
+  ev.preventDefault();var mine=$('cMine').checked,items=mine?ownItems():[],weeks=mine?state.weeks:[],name=mine?$('cName').value.trim():'';
   $('cdlg').close();
   if(mine&&name!==state.owner){state.owner=name;save();render()}
-  download(mine?'my-advice-audit-with-entries-'+today()+'.html':'advice-audit-register-empty.html','text/html',pageFile(items,name)).then(function(){
-    toast(mine?'Your page is ready. It contains your '+entries(items.length)+'.':'Empty copy ready. It contains none of your entries.')},noFile);
+  download(mine?'my-advice-audit-with-entries-'+today()+'.html':'advice-audit-register-empty.html','text/html',pageFile(items,name,weeks)).then(function(){
+    toast(mine?'Your page is ready. It contains your '+contents(items.length,weeks.length)+'.':'Empty copy ready. It contains none of your entries.')},noFile);
 };
 if(MINE&&isDate(MINE.saved)){
-  var had=Array.isArray(MINE.items)?MINE.items.length:0;$('copyNote').hidden=false;
-  $('copyNote').textContent=had?'This page was saved on '+nice(MINE.saved)+' with '+entries(had)+' inside the file. Anyone you send the file to can read what is inside. To share the tool without entries, use Save my own page and choose the empty copy.':'This is your own copy of the register. The file itself contains no entries.';
+  var had=Array.isArray(MINE.items)?MINE.items.length:0,hw=cleanWeeks(MINE.weeks).length;$('copyNote').hidden=false;
+  $('copyNote').textContent=had||hw?'This page was saved on '+nice(MINE.saved)+' with '+contents(had,hw)+' inside the file. Anyone you send the file to can read what is inside. To share the tool without entries, use Save my own page and choose the empty copy.':'This is your own copy of the register. The file itself contains no entries.';
 }
 
 /* ---------- files ---------- */
@@ -632,22 +715,22 @@ $('csvBtn').onclick=function(){
 };
 $('jsonBtn').onclick=function(){
   var day=today();
-  download('advice-audit-backup-'+day+'.json','application/json',JSON.stringify({app:'advice-audit-register',version:1,backup:day,owner:state.owner,next:state.next,items:state.items},null,2)).then(function(){state.backup=day;save();render();toast('Backup ready.')},noFile);
+  download('advice-audit-backup-'+day+'.json','application/json',JSON.stringify({app:'advice-audit-register',version:1,backup:day,owner:state.owner,next:state.next,items:state.items,weeks:state.weeks},null,2)).then(function(){state.backup=day;save();render();toast('Backup ready.')},noFile);
 };
 $('importBtn').onclick=function(){$('importFile').click()};
 $('importFile').onchange=function(){
   var file=this.files[0],r=new FileReader();this.value='';if(!file)return;
   r.onload=function(){
     var s;try{if(JSON.parse(r.result).app!=='advice-audit-register')throw 0;s=parse(r.result)}catch(e){toast('That file is not a backup from this register.');return}
-    function go(){state=s;var ok=save();render();if(ok)toast('Restored '+s.items.length+(s.items.length===1?' entry.':' entries.'))}
-    if(state.items.some(function(x){return !x.sample}))ask('Replace your '+state.items.length+' current entries with the '+s.items.length+' in this backup?','Replace',go);else go();
+    function go(){state=s;var ok=save();render();if(ok)toast('Restored '+contents(s.items.length,s.weeks.length)+'.')}
+    if(ownItems().length||state.weeks.length)ask('Replace your current register ('+contents(state.items.length,state.weeks.length)+') with this backup ('+contents(s.items.length,s.weeks.length)+')?','Replace',go);else go();
   };
   r.onerror=function(){toast('That file could not be read.')};
   r.readAsText(file);
 };
 $('sampleBtn').onclick=function(){state.items=samples();state.next=6;save();render()};
 $('startOwn').onclick=function(){dropSamples();save();render();toast('Samples removed.')};
-$('clearBtn').onclick=function(){if(state.items.length)ask('Clear every entry in this browser? This cannot be undone, so download a backup first if you want to keep them.','Clear all',function(){state=blank();save();render()})};
+$('clearBtn').onclick=function(){if(state.items.length||state.weeks.length)ask('Clear every entry and reflection in this browser? This cannot be undone, so download a backup first if you want to keep them.','Clear all',function(){state=blank();save();render()})};
 $('addBtn').onclick=function(){openEntry(null)};
 $('printBtn').hidden=hosted;$('printBtn').onclick=function(){window.print()};
 $('filter').onchange=render;$('q').oninput=render;
@@ -655,7 +738,7 @@ window.addEventListener('storage',function(e){if(e.key===KEY){state=load();rende
 document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
 
 save();render();
-try{var d=JSON.parse(localStorage.getItem(DRAFT));if(d&&d.v){(d.kind==='review'?openReview:openEntry)(d.id,d.v);toast('Your unsaved typing is back.')}}catch(e){}
+try{var d=JSON.parse(localStorage.getItem(DRAFT));if(d&&d.v){(d.kind==='review'?openReview:d.kind==='week'?openWeek:openEntry)(d.id,d.v);toast('Your unsaved typing is back.')}}catch(e){}
 })();
 </script>
 </body>

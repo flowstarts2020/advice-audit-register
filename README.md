@@ -59,6 +59,7 @@ flowchart LR
 - **Register:** each entry gets an ID (A-01, A-02...), the claim in your own words, date, where it came from, type, who said it, an optional link, scores and verdict. You can save an entry now and score it later.
 - **Useful version:** record what you found when you checked, and what better advice would have said.
 - **7-day review:** due entries are marked. Record whether the advice held up and what you learned.
+- **Weekly reflection:** shows the days you logged advice this week, and saves your answers to three questions each weekend.
 - **First seven:** a counter for your first seven scored entries, showing whether the checks tell good and shallow advice apart.
 - **Patterns:** the weakest check, the most common types, where the advice came from, and the average score for each person or source.
 - **Search, status filter**, and print or save as PDF.
@@ -77,14 +78,29 @@ The entries you see at first are invented samples. They are removed when you sav
 6. After seven days the entry shows **Review due**. Click **Review** and record whether the advice held up and what you learned.
 7. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short.
 
+## A simple routine
+
+| When | Time | What to do |
+|---|---|---|
+| **Daily** | About 2 minutes | Log one piece of advice and score it. If you are busy, save the claim and score it later. |
+| **Weekend** | About 15 quiet minutes | Do the reviews that are due, then click **Reflect on this week** and answer three questions. |
+
+The three weekend questions:
+
+1. Which advice did I try, and what happened?
+2. Which source gave me the most useful advice, and which wasted my time?
+3. What one thing will I act on, or stop following, next week?
+
+Each reflection is saved with its week and date, so you can read back over the weeks. A missed day is fine. The weekend reflection matters more than a full log.
+
 ## Save your own copy
 
 Every visitor gets a private register that lives only in their own browser. To keep it as your own page:
 
 1. Click **Save my own page** at the top of the register.
 2. Choose what goes inside:
-   - **My page, with my entries** is for you. Anyone who gets this file can read every entry.
-   - **An empty copy** contains none of your entries. Use this one to share the tool.
+   - **My page, with my entries** is for you. Anyone who gets this file can read every entry and reflection.
+   - **An empty copy** contains none of your entries or reflections. Use this one to share the tool.
 3. If you chose your own page, add a name to show at the top if you like.
 4. Click **Save page**, then open the downloaded `.html` file in your browser. It works offline.
 5. Entries you add after that are kept in that browser, not in the file. Click **Save my own page** again when you want a file with the latest entries.
