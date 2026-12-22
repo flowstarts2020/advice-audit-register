@@ -68,6 +68,7 @@ Advice that scores 0 on Evidence, Fit or Action can never be higher than Test fi
 - **Register:** each entry gets an ID (A-01, A-02...), the claim in your own words, date, where it came from, type, who said it, an optional link, scores and verdict. You can save an entry now and score it later.
 - **Quick check:** three yes or no questions that flag superficial advice in about 30 seconds. You can filter the register to show it.
 - **Useful version:** record what you found when you checked, and what better advice would have said.
+- **Ask my AI:** prepares a question about one piece of advice for the AI you already use. See [A second opinion from your own AI](#a-second-opinion-from-your-own-ai).
 - **Small test:** write one cheap step, when and where you will do it, and the day it starts. If you leave the start blank, it starts the day you finish scoring.
 - **Review after 7, 30 or 90 days:** counted from the day the test starts. Due entries are marked. Record whether the advice held up, did not, or left you worse off, the time it cost you, and what you learned.
 - **Were your verdicts right?** Results for Use, Test first and Discard side by side, with the time you recorded. Each result uses the verdict you had when you reviewed it, so later edits do not change it.
@@ -90,6 +91,24 @@ The entries you see at first are invented samples. They are removed when you sav
 6. Click **Save**. The samples disappear with your first entry.
 7. When the time is up, the entry shows **Review due**. Click **Review** and record whether the advice held up, the time it cost you and what you learned.
 8. Once you have seven scored entries, look at **First seven** and **Patterns** to see where advice usually falls short and whether your verdicts were right.
+
+## A second opinion from your own AI
+
+There is no AI inside this app. **Ask my AI** writes the question, and you take it to the AI you already use.
+
+1. Score the advice yourself first, so the AI's answer does not sway you.
+2. Click **Ask my AI** on the entry, or in the form.
+3. Read the text and edit it if you like. What you see is exactly what will be copied.
+4. Click **Copy text** and paste it into your AI.
+5. Open any source it gives you, then note what holds up under **What I found when I checked**. Change a score only if the evidence changes your mind.
+
+The text asks the AI to go through the seven checks, say what it cannot verify, avoid inventing sources, and leave the score and verdict to you. AI can still be wrong.
+
+| In the text | Added only if you tick it | Not included |
+|---|---|---|
+| The claim in your words, and the kind of place it came from | Your original wording or notes, and the link | Who said it, your scores, findings, test, reviews and reflections |
+
+Once you paste the text, that AI service's own privacy terms apply. Take out names and private details first.
 
 ## A simple routine
 
@@ -137,7 +156,11 @@ This works best on a computer.
 
 ## Privacy
 
-Everything is saved only in your browser (localStorage). The app does not send your entries anywhere. The page has a strict Content Security Policy with no outside scripts, fonts or network requests, and all text you enter is shown as plain text. Entries are added by hand, and nothing is collected from any site, call or chat.
+Everything is saved only in your browser (localStorage). The app does not send your entries anywhere. **Ask my AI** only copies text to your clipboard, and you choose whether to paste it. The page has a strict Content Security Policy with no outside scripts, fonts or network requests, and all text you enter is shown as plain text. Entries are added by hand, and nothing is collected from any site, call or chat.
+
+## What changed in version 2.1
+
+- **Ask my AI** copies a ready-made question for a second opinion from your own AI.
 
 ## What changed in version 2
 
