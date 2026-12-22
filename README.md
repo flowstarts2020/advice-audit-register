@@ -57,15 +57,11 @@ Each check scores 0, 1 or 2, so the highest total is 14.
 
 Advice that scores 0 on Evidence can never be higher than Test first.
 
-```mermaid
-flowchart LR
-    A["Log the advice"] --> Q["Quick check"]
-    Q --> B["Score seven checks"]
-    B --> C["Verdict"]
-    C --> D["Write the useful version"]
-    D --> E["One small test"]
-    E --> F["Review after 7 days"]
-```
+### How advice moves through the register
+
+<p align="center">
+  <img src="flow.svg" width="460" alt="Flow chart in seven steps. 1. Log the advice: From a post, a video, a call or a chat. 2. Quick check: Three yes or no questions, 30 seconds. 3. Score the seven checks: 0, 1 or 2 each, up to 14. 4. Get the verdict: Use, Test first or Discard. 5. Write the useful version: What good advice would have said. 6. Try one small test: A cheap step you can do this week. 7. Review after 7 days: Did it hold up? What did you learn? After the quick check, two No answers mean the advice looks superficial: save it and stop, or carry on to be sure.">
+</p>
 
 ## What it does
 
